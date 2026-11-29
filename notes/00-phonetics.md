@@ -74,11 +74,11 @@ updated: 2026-11-26
 | `/tr/` | “戳”（清辅音） | tree `/triː/` [🔊](https://raw.githubusercontent.com/AZEN-jc/muse-grammar-notes/main/assets/audio/phonetics/tree.mp3) |
 | `/dr/` | “桌”（浊辅音） | drink `/drɪŋk/` [🔊](https://raw.githubusercontent.com/AZEN-jc/muse-grammar-notes/main/assets/audio/phonetics/drink.mp3) |
 | `/m/` | “母”（双唇鼻音） | monkey `/ˈmʌŋki/` [🔊](https://raw.githubusercontent.com/AZEN-jc/muse-grammar-notes/main/assets/audio/phonetics/monkey.mp3) |
-| `/n/` | “嗯”（舌尖鼻音） | nose `/nəʊz/` |
+| `/n/` | “嗯”（舌尖鼻音） | nose `/nəʊz/` [🔊](https://raw.githubusercontent.com/AZEN-jc/muse-grammar-notes/main/assets/audio/phonetics/nose.mp3) |
 | `/ŋ/` | “eng”（后鼻音） | king `/kɪŋ/` [🔊](https://raw.githubusercontent.com/AZEN-jc/muse-grammar-notes/main/assets/audio/phonetics/king.mp3) |
 | `/h/` | “呵”（声门摩擦音） | hair `/heə(r)/` [🔊](https://raw.githubusercontent.com/AZEN-jc/muse-grammar-notes/main/assets/audio/phonetics/hair.mp3) |
-| `/r/` | “若”（卷舌音） | rabbit `/ˈræbɪt/` |
-| `/l/` | 前“了”后“欧”（舌侧音） | lion `/ˈlaɪən/` [🔊](https://raw.githubusercontent.com/AZEN-jc/muse-grammar-notes/main/assets/audio/phonetics/lion.mp3), ball `/bɔːl/` |
+| `/r/` | “若”（卷舌音） | rabbit `/ˈræbɪt/` [🔊](https://raw.githubusercontent.com/AZEN-jc/muse-grammar-notes/main/assets/audio/phonetics/rabbit.mp3) |
+| `/l/` | 前“了”后“欧”（舌侧音） | lion `/ˈlaɪən/` [🔊](https://raw.githubusercontent.com/AZEN-jc/muse-grammar-notes/main/assets/audio/phonetics/lion.mp3), ball `/bɔːl/` [🔊](https://raw.githubusercontent.com/AZEN-jc/muse-grammar-notes/main/assets/audio/phonetics/ball.mp3) |
 | `/w/` | “喔”（==半元音==） | water `/ˈwɔːtə(r)/` [🔊](https://raw.githubusercontent.com/AZEN-jc/muse-grammar-notes/main/assets/audio/phonetics/water.mp3) |
 | `/j/` | “叶”（==半元音==） | yes `/jes/` [🔊](https://raw.githubusercontent.com/AZEN-jc/muse-grammar-notes/main/assets/audio/phonetics/yes.mp3) |
 

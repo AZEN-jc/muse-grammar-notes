@@ -26,7 +26,7 @@ updated: 2026-11-25
 | ② 主谓宾 | 主语 + 谓语 + 宾语 | 谓语为==及物动词==，动作有承受者 | `I like cats.` [🔊](https://raw.githubusercontent.com/AZEN-jc/muse-grammar-notes/main/assets/audio/sentences/i-like-cats.mp3) |
 | ③ 主谓双宾 | 主语 + 谓语 + 间接宾语 + 直接宾语 | 间接宾语指人，直接宾语指物 | `I give you a gift.` [🔊](https://raw.githubusercontent.com/AZEN-jc/muse-grammar-notes/main/assets/audio/sentences/i-give-you-a-gift.mp3) |
 | ④ 主谓宾宾补 | 主语 + 谓语 + 宾语 + 宾补 | 宾补补充说明==宾语== | `This gift makes me happy.` [🔊](https://raw.githubusercontent.com/AZEN-jc/muse-grammar-notes/main/assets/audio/sentences/this-gift-makes-me-happy.mp3) |
-| ⑤ 主系表 | 主语 + 系动词 + 表语 | 表语说明==主语==的性质或身份 | `I am a teacher.` |
+| ⑤ 主系表 | 主语 + 系动词 + 表语 | 表语说明==主语==的性质或身份 | `I am a teacher.` [🔊](https://raw.githubusercontent.com/AZEN-jc/muse-grammar-notes/main/assets/audio/sentences/i-am-a-teacher.mp3) |
 
 > [!formula] 五大基本句型公式
 > - ① 主谓：`S + V`（V 为不及物动词）
@@ -44,7 +44,7 @@ updated: 2026-11-25
 常见不及物动词：`go` `come` `happen` `listen` `rise` `arrive` `stay` `live` `talk` `work`
 
 > [!why] 底层逻辑：不及物动词为什么不能直接加宾语？
-> 不及物动词的动作“到此为止”，没有承受者；想带宾语必须请==介词==搭桥，介词 + 宾语整体作==状语==，动词本身仍是不及物：`I jump ==into== the river.`（`into the river` 是状语，不是宾语）。
+> 不及物动词的动作“到此为止”，没有承受者；想带宾语必须请==介词==搭桥，介词 + 宾语整体作==状语==，动词本身仍是不及物：`I jump ==into== the river.` [🔊](https://raw.githubusercontent.com/AZEN-jc/muse-grammar-notes/main/assets/audio/sentences/i-jump-into-the-river.mp3)（`into the river` 是状语，不是宾语）。
 
 > [!trap] 考试易错坑：不及物动词直接加宾语
 > - ❌ `I jump the river.`
