@@ -2,7 +2,7 @@
 
 面向河南专升本备考与 AI Agent（Meta Muse）增量维护的轻量级、本地优先、确定性英语语法笔记编译系统。
 
-- **内容层（Markdown）**：`notes/*.md` 遵循 [`SKILL.md`](SKILL.md) 规范，结构化沉淀 7 大基础语法专题（音标、名词、代词、数词、冠词、动词、疑问句与句型），统一包含 `[!why]` 底层逻辑、`[!trap]` 考试易错坑、`[!mnemonic]` 记忆口诀、`[!formula]` 句型公式与 `==...==` 背诵挖空。
+- **内容层（Markdown）**：`notes/*.md` 遵循 [`SKILL.md`](SKILL.md) 规范，结构化沉淀 11 大基础语法专题（音标、名词、代词、数词、冠词、动词、疑问句与句型、形容词与副词、介词、连词、时态与被动语态），统一包含 `[!why]` 底层逻辑、`[!trap]` 考试易错坑、`[!mnemonic]` 记忆口诀、`[!formula]` 句型公式与 `==...==` 背诵挖空。
 - **渲染层（纯静态 HTML）**：构建产物 `dist/` 支持双栏 Markmap 思维导图 + 挖空遮罩背诵、`⌘K / Ctrl+K` 跨专题秒搜、双层本地复习记忆（专题打卡 + 小节 `★` 星标速查）以及 `@media print` 纸质讲义打印，双击 `dist/index.html`（`file://` 协议）亦可离线零报错运行。
 
 ---
@@ -19,9 +19,9 @@ npm install
 | :--- | :--- |
 | `npm run dev` | 构建并在 `http://127.0.0.1:4173` 启动本地热预览服务 |
 | `npm run lint` | 扫描 `notes/*.md`，校验 Frontmatter、标题层级、语义块、表格列数与导图节点字数 |
-| `npm run build` | 编译生成 `dist/`（含首页、7 个专题页与 `dist/search-index.json`） |
+| `npm run build` | 编译生成 `dist/`（含首页、全部专题页与 `dist/search-index.json`） |
 | `npm run status` | 查看全库专题入库进度、挖空点数与 `[!why]` / `[!trap]` 统计 |
-| `npm run new -- --id 07-adjectives --title "形容词与副词" --summary "比较级与最高级"` | 自动在 `schema/topics.json` 注册并生成合规新专题骨架 |
+| `npm run new -- --id 11-clauses --title "三大从句" --summary "定语、状语与名词性从句"` | 自动在 `schema/topics.json` 注册并生成合规新专题骨架 |
 | `npm test` | 运行 `tests/toolchain.test.mjs` 全部单元测试 |
 
 ---

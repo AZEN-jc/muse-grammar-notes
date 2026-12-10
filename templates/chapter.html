@@ -1474,7 +1474,7 @@
     <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="跨专题全局搜索">
       <div class="cmd-input-row">
         <span style="color:var(--ink-faint); font-size:15px;">⌕</span>
-        <input id="cmdInput" type="search" placeholder="跨 7 大专题秒搜知识点（如 hospital、university、for sb、反意疑问句）…" autocomplete="off" />
+        <input id="cmdInput" type="search" placeholder="跨全库专题秒搜知识点（如 hospital、university、for sb、反意疑问句）…" autocomplete="off" />
         <kbd>ESC</kbd>
       </div>
       <div class="cmd-results" id="cmdResults"></div>
@@ -2377,7 +2377,7 @@
         cmdStatus.textContent = `${SEARCH_INDEX.length} SECTIONS INDEXED`;
         cmdResults.innerHTML = `
           <div class="cmd-empty">
-            <div>输入英文单词、短语或中文语法名，跨 7 大专题直达小节</div>
+            <div>输入英文单词、短语或中文语法名，跨全库专题直达小节</div>
             <div class="cmd-suggests">
               <button class="chip" type="button" data-suggest="hospital">hospital</button>
               <button class="chip" type="button" data-suggest="university">university</button>

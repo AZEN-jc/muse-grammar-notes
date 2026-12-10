@@ -2,8 +2,8 @@
 id: 07-adjectives-adverbs
 title: 形容词与副词
 order: 7
-summary: 形容词与副词的定义、位置、后缀变化、-ing/-ed 辨析、形副同形词与原级比较
-updated: 2026-11-26
+summary: 形容词与副词的定义、位置、后缀变化、-ing/-ed 辨析、原级/比较级/最高级考点与倍数表达法
+updated: 2026-12-10
 ---
 
 # 形容词与副词
@@ -310,11 +310,183 @@ updated: 2026-11-26
 > 2. 把 as as 放到合适的位置
 > - 注意：第二个句型中 not 是对谓语动词的否定
 
+## 比较级与最高级构成规则
+
+- **比较级范围**：==两者==之间比较用比较级
+- **最高级范围**：==三者或三者以上==用最高级
+
+> [!trap] 考试易错坑：看清比较范围再选比较级还是最高级
+> `of these girls` 表示在“这些女孩（三者及以上）”中比较，绝不能用比较级，且形容词最高级前通常加 `the`：
+> - ❌ You are **happier** of these girls.
+> - ✅ You are ==the happiest== of these girls.
+
+### 规则变化四大类
+
+- **单音节词**：词尾加 `-er` / `-est`
+- **多音节词**：词前加 `more` / `most`
+
+| 变化类型 | 核心规则 | 原级 → 比较级 → 最高级 | 注意事项 |
+| :--- | :--- | :--- | :--- |
+| 一般情况 | 词尾直接加 ==-er / -est==（以 `e` 结尾直接加 `-r / -st`） | `tall → taller → tallest` / `young → younger → youngest` / `wide → wider → widest` | — |
+| 重读闭音节（辅元辅） | ==双写==词尾辅音字母，再加 `-er / -est` | `hot → ==hotter== → hottest` / `thin（瘦） → ==thinner== → thinnest` | `few` 末尾 `w` 发元音滑音（非辅元辅），直接变 ==fewer / fewest== |
+| 辅音字母 + `y` 结尾 | 改 `y` 为 `i`，再加 ==-er / -est== | `early → earlier → earliest` / `heavy → heavier → heaviest` / `easy → easier → easiest` | — |
+| 多音节及部分双音节 | 在原级前加 ==more / most== | `interesting → more interesting → most interesting` / `important → more important → most important` / `famous → more famous → most famous` | 高频补充：`useful`, `careful`, `helpful`, `serious`, `patient`, `skillful`（熟练的） |
+
+> [!why] 底层逻辑：为什么 `few` 不双写 `w`？
+> 判断“重读闭音节（辅元辅）”看的不是字面拼写，而是**发音音素**。`few` 读作 `/fjuː/`，末尾字母 `w` 与 `e` 合并发长元音 `/juː/`，并不是独立闭音节辅音，因此直接加 `-er / -est`（`fewer / fewest`），同 `new → newer`、`slow → slower`。
+
+### 不规则变化与双比较级辨析
+
+- **不规则变化**：6 组核心高频词必须背熟
+- **双比较级**：`far` 与 `old` 各有两套词形
+
+| 原级 | 比较级 | 最高级 | 考试侧重点 |
+| :--- | :--- | :--- | :--- |
+| `many / much` | ==more== | ==most== | `many` 修可数复数，`much` 修不可数名词 |
+| `good / well` | ==better== | ==best== | `good` 为形容词，`well` 作副词或表“身体好” |
+| `little` | ==less== | ==least== | 修饰不可数名词，“更少 / 最少” |
+| `bad / badly / ill` | ==worse== | ==worst== | 三个原级共用同一套比较级与最高级 |
+| `far` | ==farther / further== | ==farthest / furthest== | 具体距离用 `farther`；抽象程度用 `further` |
+| `old` | ==older / elder== | ==oldest / eldest== | 年龄/新旧用 `older`；家庭长幼排行用 `elder` |
+
+#### `farther / further` 与 `older / elder` 精准辨析
+
+| 对比组 | 核心语义区别 | 原稿高频例句 |
+| :--- | :--- | :--- |
+| `farther` vs `further` | `farther` 表==具体空间距离==更远；`further` 表==抽象程度==“进一步的” | `The higher you stand, the ==farther== you can see.` / `I'll go abroad for ==further== study.`（进一步深造） |
+| `older` vs `elder` | `older` 表年龄更大或物品更旧（可接 `than`）；`elder` 仅表==家庭长幼==（不接 `than`） | `He is ==older== than you.` / `She is my ==elder== sister.` |
+
+> [!mnemonic] 记忆口诀：不规则 6 组 + 双比较级区分
+> - **合二为一记不规则**：两好（`good/well → better/best`）、两多（`many/much → more/most`）、三坏（`bad/badly/ill → worse/worst`）、一少（`little → less/least`）、一远一老各有俩。
+> - **far/old 秒辨**：`farther` 含 `far` 管==距离==，`further` 管==深造==；`elder` 只排==家谱长幼==，绝不跟 `than` 碰面。
+
+## 比较级高频考点精讲
+
+### 考点 1：比较范围与 `than` 的词性
+
+- **基本公式**：主语 + 谓语 + 比较级 + than
+- **`than` 双词性**：作介词接宾格，作连词接主格
+
+| `than` 的词性 | 后续成分要求 | 原稿例句 |
+| :--- | :--- | :--- |
+| 作==介词== | 后接人称代词==宾格== | `Mary is more beautiful than ==her==.` |
+| 作==连词== | 后接==句子==（主格 + 动词，动词可省略） | `Mary is more beautiful than ==she (is)==.` |
+
+### 考点 2：修饰比较级的程度副词
+
+- **核心作用**：加强或缓和比较级的程度
+
+| 修饰词 | 中文含义 | 例句 / 备注 |
+| :--- | :--- | :--- |
+| `even` | 甚至，更加 | `The toy is ==even== more expensive.` |
+| `far` | ……得多，远胜 | `He speaks English ==far== better than Tom.` |
+| `much / a lot` | 许多，……得多 | 最常考的加强修饰词（注意 `a lot` 为两个词） |
+| `a bit` | 一点儿 | 表轻微程度差异（注意 `a bit` 为两个词） |
+| `rather / still` | 相当 / 仍然，更加 | 均可直接放在比较级前加强语气 |
+
+> [!trap] 考试易错坑：绝不能用 `very` 修饰比较级
+> `very`、`so`、`too`、`quite` 只能修饰**原级**，不能修饰比较级；修饰比较级请认准 `much / even / far / a lot / a bit / still / rather`：
+> - ❌ This book is **very** more interesting than that one.
+> - ✅ This book is ==much / far / even== more interesting than that one.
+
+### 考点 3：“越来越……”与“越来越不……”
+
+> [!formula] 渐进变化三大公式
+> 1. 单音节/规则词：`比较级 + ==and== + 比较级`（越来越……）
+> 2. 多音节词递增：`==more and more== + 多音节词原级`（越来越……）
+> 3. 多音节词递减：`==less and less== + 多音节词原级`（越来越不……）
+> - 例：`She is becoming ==more and more beautiful==.`
+
+### 考点 4：“越……就越……”（`the + 比较级`）
+
+- **结构规律**：前后均用 `the + 比较级` 领起
+
+> [!formula] “越……就越……”句型公式与两步翻译法
+> - **结构公式**：`==The + 比较级== + 主语 + 谓语，==the + 比较级== + 主语 + 谓语.`
+> - **原稿例句**：`The ==more== you eat, the ==fatter== you will be.`（你吃得越多，你就越胖。）
+> - **两步翻译法**：
+>   1. **第一步**：按五大基本句型写出正常的陈述句；
+>   2. **第二步**：找到形容词/副词比较级提到句首加 `the`——注意如果形容词后修饰着==名词==，要连同名词==一起提前==（如 `The more ==books== you read, the wiser you become.`）。
+
+> [!why] 底层逻辑：为什么前半句用一般现在时、后半句用将来时？
+> `The more you eat, the fatter you will be.` 暗含“如果（条件）你吃得越多，那么（结果）你就会越胖”的逻辑，本质上是**条件状语从句 + 主句**的精炼形态，因此同样遵循“==主将从现==”——前句条件用一般现在时 `eat`，后句结果用一般将来时 `will be`。
+
+### 考点 5：“与其说是 B，不如说是 A”
+
+- **名词对比**：`more of A than B`
+- **形容词对比**：`more + 原级 A + than B`
+
+| 对比词性 | 固定公式 | 标准例句与翻译 |
+| :--- | :--- | :--- |
+| 名词对比 | `==more of== + 名词 A + than + 名词 B` | `He is ==more of== a funster than a politician.`（与其说他是政治家，倒不如说他是喜剧演员。） |
+| 形容词对比 | `==more== + 形容词原级 A + than + 形容词原级 B` | `He is ==more funny than humorous==.`（与其说他幽默，不如说他搞笑。） |
+
+> [!why] 底层逻辑：为什么形容词对比必须用 `more + 原级`，不能用 `-er`？
+> “与其说他幽默不如说他搞笑”不是在比较两个人的程度高低，而是拿同一个人的两种**不同性质**做取舍（A 性质大于 B 性质）。英语中用 `more A than B` 专门区分“性质取舍”和“程度比较”，因此即使单音节词（如 `mad / wise / funny`）也必须用 `more + 原级`，绝不能写成 `more funnier` 或 `funnier than humorous`。
+
+### 考点 6：自带比较意义接 `to` 的五大词
+
+- **拉丁来源词**：自带比较义，后接介词 ==to==
+
+| 核心形容词 | 中文含义 | 固定搭配 | 原稿例句 |
+| :--- | :--- | :--- | :--- |
+| `superior` | 优于，比……更好 | `be superior ==to==` | — |
+| `inferior` | 劣于，不如 | `be inferior ==to==` | `We are ==inferior to== others in other aspects.`（我们在其他方面劣于其他人。） |
+| `senior` | 年长的，资历更高的 | `be senior ==to==` | — |
+| `junior` | 年轻的，资历较低的 | `be junior ==to==` | — |
+| `prior` | 优先的，在……之前 | `be prior ==to==` | — |
+
+> [!trap] 考试易错坑：这五个 `-ior` 词绝不与 `than` 连用
+> 这 5 个词源自拉丁语比较级，本身已经包含“更……”的含义，前面不能再加 `more`，后面只能用介词 ==to== 引出比较对象，绝不能用 `than`：
+> - ❌ We are inferior **than** others.
+> - ✅ We are inferior ==to== others.
+
+### 考点 7 与考点 8（待补充）
+
+- **考点 7**：`the + 比较级`（原稿仅留标题，待补充）
+- **考点 8**：原稿留空，待后续课程学习后补充
+
+## 倍数表达法与形名转换
+
+- **常用倍数词**：`half` / `once` / `twice` 等
+- **三大核心**：倍数前置，后接原级/比较级/名词
+
+### 倍数表达法三大核心句型
+
+> [!formula] 倍数表达法三大必背句型（以 `China` 是 `Japan` 的 25 倍为例）
+> - **常用倍数词**：`==half==`（一半）、`once`（一倍）、`==twice==`（两倍）、`three times`（三倍）
+> 1. **原级句型**：`A + 谓语 + 倍数 + ==as + adj./adv.原级 + as== + B`
+>    - 例：`China is twenty-five times ==as large as== Japan.`
+> 2. **比较级句型**：`A + 谓语 + 倍数 + ==adj./adv.比较级 + than== + B`
+>    - 例：`China is twenty-five times ==larger than== Japan.`
+> 3. **名词句型**：`A + 谓语 + 倍数 + ==the + 名词 + of== + B`
+>    - 例：`China is twenty-five times ==the size of== Japan.`
+
+> [!why] 底层逻辑：倍数句型中的“是 N 倍”与“大 N-1 倍”
+> 记住一条黄金语序：**无论哪个句型，倍数永远放在最前面**，后面紧跟三大模块之一（`as...as` / `比较级 + than` / `the + n. + of`）。在英语考试阅读与翻译中，`N times larger than` 与 `N times as large as` 在数值上通常都表示“A 是 B 的 N 倍”（即中文里的“A 比 B 大 N-1 倍”）。
+
+### 高频形容词转名词对照表
+
+- **核心技巧**：记住 9 组高频形容词转名词
+
+| 形容词 | 中文含义 | 对应名词（用于 `the + n. + of`） | 名词含义 |
+| :--- | :--- | :--- | :--- |
+| `large / big` | 大的 | ==size== | 尺寸，大小 |
+| `long` | 长的 | ==length== | 长度 |
+| `wide` | 宽的 | ==width== | 宽度 |
+| `high` | 高的 | ==height== | 高度 |
+| `deep` | 深的 | ==depth== | 深度 |
+| `heavy` | 重的 | ==weight== | 重量 |
+| `old` | 老的，年长的 | ==age== | 年龄 |
+| `expensive` | 昂贵的 | ==price== | 价格 |
+| `fast` | 快的 | ==speed== | 速度 |
+
 ## 顺带拓展短语
 
 | 短语 | 释义 | 例句 / 备注 |
 | :--- | :--- | :--- |
-| — | 本节暂无额外短语 | — |
+| `go abroad for further study` | 出国深造 | `I'll go abroad for further study.` |
+| `in other aspects` | 在其他方面 | `We are inferior to others in other aspects.` |
 
 > [!errata] 原稿勘误
 > - 原稿将 `too` 标注为形容词，正文已修正为副词。
@@ -324,3 +496,6 @@ updated: 2026-11-26
 > - 原稿 `living` 作名词释为“生存”，正文已修正为“生计/谋生”（make a living）。
 > - 原稿副词定义写为“表示方式、状态、特征的词”，正文已按标准定义修正为“表示时间、地点、程度、方式等概念的词”。
 > - 原稿例句 `How is going it lately` 语序有误，正文已修正为 `How is it going lately?`。
+> - 原稿考点 5 形容词对比公式误写为 `more of + adj. A + than + adj. B`，例句误写为 `He is more funnier than humorous`；形容词取舍结构不加 `of` 且不可使用双重比较级，正文已修正为 `more + 形容词原级 A + than + 形容词原级 B` 与 `He is more funny than humorous.`。
+> - 原稿比较级基本公式漏写了“比较级”槽位（写作 `主语 + 谓语 + than + 比较对象`），正文已补全为 `主语 + 谓语 + 比较级 + than + 比较对象`。
+> - 原稿多处单词拼写与空格笔误已修正：`aexpensive` → `expensive`、`alot` → `a lot`、`abit` → `a bit`、`harf` → `half`；规则变化第 4 类 `important` 最高级涂改处已规范为 `most important`。

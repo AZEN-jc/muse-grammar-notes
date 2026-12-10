@@ -163,23 +163,25 @@ test('createTopic scaffolds valid topic in temp workspace and collectNotesStatus
     fs.mkdirSync(path.join(tmpDir, 'schema'), { recursive: true });
     fs.mkdirSync(path.join(tmpDir, 'notes'), { recursive: true });
     fs.copyFileSync(path.join(ROOT_DIR, 'schema', 'topics.json'), path.join(tmpDir, 'schema', 'topics.json'));
+    const existingTopics = loadTopicsSchema(tmpDir).topics;
+    const expectedOrder = existingTopics.reduce((max, t) => Math.max(max, Number(t.order) || 0), -1) + 1;
 
     const res = createTopic({
       rootDir: tmpDir,
-      id: '07-adjectives',
-      title: '形容词与副词',
-      summary: '比较级与最高级',
+      id: '99-clauses',
+      title: '从句专题',
+      summary: '定语从句与状语从句',
     });
 
-    assert.equal(res.id, '07-adjectives');
-    assert.equal(res.order, 7);
+    assert.equal(res.id, '99-clauses');
+    assert.equal(res.order, expectedOrder);
     assert.ok(fs.existsSync(res.notePath));
 
     const lintRes = lintAll(tmpDir);
     assert.deepEqual(lintRes.errors, []);
 
     const statusRows = collectNotesStatus(tmpDir);
-    const created = statusRows.find((r) => r.id === '07-adjectives');
+    const created = statusRows.find((r) => r.id === '99-clauses');
     assert.ok(created && created.exists);
     assert.equal(created.clozeCount, 2);
   } finally {
@@ -385,7 +387,8 @@ test('buildAll emits dist/search-index.json with valid slugs and wires Command P
   const mnemonicsMatch = indexHtml.match(/const MNEMONICS = (\[.*\]);/);
   const mnemonics = JSON.parse(mnemonicsMatch[1]);
   const mnemonicTopics = new Set(mnemonics.map((m) => m.topicId));
-  assert.equal(mnemonicTopics.size, 7, 'Expected [!mnemonic] coverage across all 7 topics');
+  const totalTopics = loadTopicsSchema(ROOT_DIR).topics.length;
+  assert.equal(mnemonicTopics.size, totalTopics, `Expected [!mnemonic] coverage across all ${totalTopics} topics`);
 
   // Verify chapter.html Round 2 injections & hooks
   const chapterHtml = fs.readFileSync(path.join(res.distDir, '04-articles.html'), 'utf8');
@@ -528,5 +531,54 @@ test('Phase 2 & 3: spaced-repetition mistake tracker, deep cloze, and cross-topi
         );
       }
     }
+  }
+});
+
+test('Topics 07-10 and 06 imperatives compile cleanly with tense-voice master matrix and corrected body text', () => {
+  const res = buildAll(ROOT_DIR);
+  const { topics } = loadTopicsSchema(ROOT_DIR);
+  assert.equal(topics.length, 11);
+  assert.equal(res.builtCount, 11);
+
+  for (const id of ['07-adjectives-adverbs', '08-prepositions', '09-conjunctions', '10-tenses-voice']) {
+    const htmlPath = path.join(res.distDir, `${id}.html`);
+    assert.ok(fs.existsSync(htmlPath), `Missing dist/${id}.html`);
+  }
+
+  // Verify tense & passive master table covers all core tenses and voice breakdown
+  const tenseMd = fs.readFileSync(path.join(ROOT_DIR, 'notes', '10-tenses-voice.md'), 'utf8');
+  const tenseBody = tenseMd.split('> [!errata]')[0];
+  for (const marker of ['一般现在时', '一般过去时', '一般将来时', '过去将来时', '现在进行时', '过去进行时', '将来进行时', '现在完成时', '过去完成时', '将来完成时', '现在完成进行时', '主将从现', 'had no sooner']) {
+    assert.ok(tenseBody.includes(marker), `Expected "${marker}" in notes/10-tenses-voice.md`);
+  }
+  assert.doesNotMatch(tenseBody, /are\/is\/are \+ being|significanthly|har hair|every thing/);
+
+  // Verify merged 07-adjectives-adverbs preserves earlier sections and adds comparison & multiples cleanly
+  const adjBody = fs.readFileSync(path.join(ROOT_DIR, 'notes', '07-adjectives-adverbs.md'), 'utf8').split('> [!errata]')[0];
+  assert.match(adjBody, /形容词与副词的原级比较/);
+  assert.match(adjBody, /more funny than humorous/);
+  assert.match(adjBody, /twenty-five times ==the size of== Japan/);
+  assert.doesNotMatch(adjBody, /He is more funnier|aexpensive|harf/);
+
+  const prepBody = fs.readFileSync(path.join(ROOT_DIR, 'notes', '08-prepositions.md'), 'utf8').split('> [!errata]')[0];
+  assert.match(prepBody, /beneath/);
+  assert.match(prepBody, /five-thousand-year/);
+  assert.doesNotMatch(prepBody, /benearth|pensil|crowdo/);
+
+  const conjBody = fs.readFileSync(path.join(ROOT_DIR, 'notes', '09-conjunctions.md'), 'utf8').split('> [!errata]')[0];
+  assert.match(conjBody, /We were coming to see you/);
+  assert.doesNotMatch(conjBody, /comeing/);
+
+  // Verify 06-sentences preserves 五大基本句型 + adds imperatives + keeps 待补充 placeholder
+  const sentMd = fs.readFileSync(path.join(ROOT_DIR, 'notes', '06-sentences.md'), 'utf8');
+  assert.match(sentMd, /主谓双宾结构/);
+  assert.match(sentMd, /祈使句四大开头与并列句型/);
+  assert.match(sentMd, /待补充/);
+
+  // Verify new topics are indexed in search-index.json
+  const searchIndex = JSON.parse(fs.readFileSync(path.join(res.distDir, 'search-index.json'), 'utf8'));
+  const corpus = searchIndex.map((e) => `${e.heading} ${e.snippet}`).join('\n').toLowerCase();
+  for (const kw of ['superior', 'beneath', 'whereas', 'no sooner', '主将从现', '祈使句']) {
+    assert.ok(corpus.includes(kw.toLowerCase()), `Expected "${kw}" in dist/search-index.json`);
   }
 });

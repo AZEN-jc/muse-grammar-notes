@@ -3,7 +3,7 @@ id: 06-sentences
 title: 疑问句与句型
 order: 6
 summary: 五大基本句型与句子成分、陈述句、一般/特殊/选择/反意疑问句、感叹句与祈使句结构公式
-updated: 2026-11-25
+updated: 2026-12-10
 ---
 
 # 疑问句与句型
@@ -201,6 +201,28 @@ updated: 2026-11-25
 > - **去主谓、看尾词：形名相连用 `What`，形副独立用 `How`。**
 > - 例：`==What== a fine day it is!`（尾词为名词 `day`）/ `==How== fine the day is!`（尾词为形容词 `fine`）。
 > - 不可数名词与复数名词前不加 `a/an`：`==What== useful advice it is!`
+
+### 祈使句四大开头与并列句型
+
+- **祈使句定义**：表达说话人的==请求、命令==等
+- **主语特征**：默认省略第二人称主语 `you`
+
+| 开头类型 | 结构特征 | 原稿高频例句 |
+| :--- | :--- | :--- |
+| 动词原形开头 | `==动词原形== + 其他` | `==Stand up==!` |
+| `Please` 开头 | `==Please== + 动词原形`（礼貌请求） | `==Please be== happy.` |
+| `Let` 开头 | `==Let== + 宾格 + 动词原形` | `==Let== it go.` |
+| `Don't` 开头 | `==Don't== + 动词原形`（否定命令） | `==Don't say== that.` |
+
+> [!formula] 祈使句高频复合/并列公式
+> 1. **主祈从现**：`祈使句 + 时间/条件从句（==一般现在时==）`
+>    - 例：`Please be happy when we ==meet== again.`
+> 2. **祈使句并列将来时**：`祈使句 + ==and / or== + 一般将来时`
+>    - `and` 表顺承（“那么就……”）：`Give me an hour, ==and== I will finish the work.`
+>    - `or` 表转折警告（“否则就……”）：`Close the window, ==or== you will catch a cold.`
+
+> [!why] 底层逻辑：为什么祈使句句首用动词原形，后面加 `and/or` 就能当条件句？
+> 祈使句本质是省略了主语 `You`（以及隐含的情态动词），直接把指令动词摆到最前面，所以永远以==动词原形==开局（`be happy` 不是 `is happy`）。当后面用 `and / or` 接将来时，前面的祈使句在逻辑上等价于一个 `If` 条件从句（`Give me an hour, and ...` = `If you give me an hour, ...`）。
 
 ## 主谓一致与倒装基础
 
