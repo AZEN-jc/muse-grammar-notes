@@ -53,6 +53,22 @@ export function renderMarkdownToHtml(rawMarkdown) {
       },
     ],
     renderer: {
+      link({ href, title, tokens }) {
+        const inner = this.parser.parseInline(tokens);
+        const audioMatch = String(href || '').match(/(?:^|\/)(assets\/audio\/[^"'#?\s]+\.mp3)(?:\?.*)?$/i);
+        if (audioMatch) {
+          const localSrc = audioMatch[1].replace(/"/g, '&quot;');
+          return (
+            `<button type="button" class="audio-play-btn" data-audio="${localSrc}" aria-label="播放发音" title="原地播放读音">` +
+            `<span class="audio-ico" aria-hidden="true">▶</span>` +
+            `<span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>` +
+            `</button>`
+          );
+        }
+        const safeHref = String(href || '').replace(/"/g, '&quot;');
+        const titleAttr = title ? ` title="${String(title).replace(/"/g, '&quot;')}"` : '';
+        return `<a href="${safeHref}"${titleAttr}>${inner}</a>`;
+      },
       heading({ tokens, depth, text }) {
         const slug = slugify(text);
         const inner = this.parser.parseInline(tokens);

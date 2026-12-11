@@ -1334,6 +1334,216 @@
         padding: 0 2px;
       }
     }
+
+    /* Inline Audio Player Micro-Button */
+    .audio-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      vertical-align: middle;
+      margin: 0 2px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-family: var(--mono);
+      line-height: 1.4;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: var(--paper-soft, rgba(128,128,128,0.08));
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .audio-play-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .audio-play-btn.playing {
+      background: var(--ink);
+      color: var(--paper, #fff);
+      border-color: var(--ink);
+    }
+    .audio-wave {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 1.5px;
+      height: 10px;
+    }
+    .audio-wave i {
+      display: block;
+      width: 2px;
+      height: 3px;
+      border-radius: 1px;
+      background: currentColor;
+      opacity: 0.55;
+    }
+    .audio-play-btn.playing .audio-wave i {
+      opacity: 1;
+      animation: audioBar 0.6s ease-in-out infinite alternate;
+    }
+    .audio-play-btn.playing .audio-wave i:nth-child(2) { animation-delay: 0.15s; }
+    .audio-play-btn.playing .audio-wave i:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes audioBar {
+      0% { height: 3px; }
+      100% { height: 10px; }
+    }
+
+    /* Table Sticky First Column + Per-Column Independent Cloze */
+    .prose .table-wrap table th.col-toggleable {
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      padding-right: 22px;
+      transition: background 0.15s ease;
+    }
+    .prose .table-wrap table th.col-toggleable::after {
+      content: '○';
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px;
+      opacity: 0.45;
+    }
+    .prose .table-wrap table th.col-toggleable:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+    .prose .table-wrap table th.col-toggleable.col-active {
+      background: var(--ink);
+      color: var(--paper, #fff);
+    }
+    .prose .table-wrap table th.col-toggleable.col-active::after {
+      content: '●';
+      opacity: 1;
+    }
+    .prose .table-wrap table td.col-masked {
+      color: transparent !important;
+      background: color-mix(in srgb, var(--ink) 9%, transparent);
+      cursor: pointer;
+      user-select: none;
+      border-radius: 3px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .prose .table-wrap table td.col-masked * {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .prose .table-wrap table td.col-masked.col-revealed {
+      color: inherit !important;
+      background: color-mix(in srgb, #15803d 10%, transparent);
+    }
+    .prose .table-wrap table td.col-masked.col-revealed * {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    @media (max-width: 900px) {
+      .prose .table-wrap table.sticky-first-col th:first-child,
+      .prose .table-wrap table.sticky-first-col td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: var(--paper-card, var(--surface, #fff));
+        box-shadow: 2px 0 6px rgba(0, 0, 0, 0.06);
+      }
+      .prose .table-wrap table.sticky-first-col th:first-child { z-index: 3; }
+    }
+
+    /* Chapter Gauntlet CTA Strip */
+    .gauntlet-cta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px dashed var(--rule-strong, var(--ink));
+      background: color-mix(in srgb, var(--ink) 3.5%, transparent);
+    }
+    .gauntlet-cta-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+    .gauntlet-stage-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+    }
+    .gauntlet-stage-pill.is-s { color: #a16207; border-color: #a16207; background: rgba(161, 98, 7, 0.1); }
+    .gauntlet-stage-pill.is-pass { color: #15803d; border-color: #15803d; background: rgba(21, 128, 61, 0.1); }
+    .gauntlet-stage-pill.is-rusty { color: #b91c1c; border-color: #b91c1c; background: rgba(185, 28, 28, 0.1); }
+
+    /* Focus Section Mode & Inline Quick Drill */
+    .focus-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 18px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink);
+      background: var(--surface, var(--paper-card, #fff));
+      position: sticky;
+      top: 10px;
+      z-index: 12;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+    .focus-bar.open { display: flex; }
+    .focus-bar-info {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .focus-bar-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .focus-hidden { display: none !important; }
+
+    .section-drill-box {
+      display: none;
+      margin: 18px 0 24px;
+      padding: 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--ink);
+      background: var(--surface, var(--paper-card, #fff));
+    }
+    .section-drill-box.open { display: block; }
+    .sd-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .sd-prompt { font-size: 15px; font-weight: 700; margin: 0 0 12px; line-height: 1.6; }
+    .sd-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+    .sd-opt {
+      padding: 9px 12px;
+      text-align: left;
+      font-size: 13px;
+      border-radius: 7px;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .sd-opt:hover:not(:disabled) { border-color: var(--ink); }
+    .sd-opt.ok { border-color: #15803d; background: rgba(21, 128, 61, 0.12); font-weight: 700; }
+    .sd-opt.bad { border-color: #b91c1c; background: rgba(185, 28, 28, 0.12); }
+    .sd-fb {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      background: color-mix(in srgb, var(--ink) 4%, transparent);
+    }
   </style>
 </head>
 <body>
@@ -1360,6 +1570,9 @@
           <span>背诵遮罩</span>
           <span class="stretch-switch" aria-hidden="true"><span class="stretch-knob"></span></span>
         </button>
+
+        <button class="chip" id="focusModeBtn" type="button" title="按 ## 大节切片精背，配即时 2 题抽背">逐节精背</button>
+        <button class="chip" id="audioSpeedBtn" type="button" style="display:none;" title="切换原位读音速度（1.0x / 0.8x）">🔊 1.0x</button>
 
         <label class="search-box" title="快捷键 /">
           <span style="color:var(--ink-faint); font-size:12px;">⌕</span>
@@ -1415,6 +1628,16 @@
             <div class="related-strip" aria-label="跨专题知识串联">
               {{RELATED_LINKS_HTML}}
             </div>
+            <div class="gauntlet-cta-strip" id="gauntletCtaStrip">
+              <div class="gauntlet-cta-meta">
+                <span class="gauntlet-stage-pill" id="chapterStageBadge">STAGE {{ORDER}}</span>
+                <span id="chapterStageHint">点击表格任意表头可单列遮罩狂背 · 背完立刻过关检验</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="chip" id="heroFocusBtn" type="button">📖 逐节精背</button>
+                <a class="chip active" id="chapterGauntletBtn" href="gauntlet.html?stage={{TOPIC_ID}}">⚔️ 挑战本章考核</a>
+              </div>
+            </div>
           </div>
 
           <div class="cloze-banner" id="clozeBanner">
@@ -1426,16 +1649,39 @@
             </div>
           </div>
 
+          <div class="focus-bar" id="focusBar">
+            <span class="focus-bar-info" id="focusBarInfo">逐节精背 · 1 / 1</span>
+            <div class="focus-bar-btns">
+              <button class="chip" id="focusPrevBtn" type="button">← 上一节</button>
+              <button class="chip active" id="focusDrillBtn" type="button">🧠 刚看完快测 2 题</button>
+              <button class="chip" id="focusNextBtn" type="button">下一节 →</button>
+              <button class="chip" id="focusExitBtn" type="button">退出精背</button>
+            </div>
+          </div>
+
           <article class="prose" id="docContent">
             {{CONTENT_HTML}}
           </article>
+
+          <section class="section-drill-box" id="sectionDrillBox" aria-live="polite">
+            <div class="sd-head">
+              <span id="sdTitle">🧠 即时记忆巩固抽背（1 / 2）</span>
+              <button class="chip" id="sdCloseBtn" type="button">收起</button>
+            </div>
+            <p class="sd-prompt" id="sdPrompt"></p>
+            <div class="sd-opts" id="sdOpts"></div>
+            <div class="sd-fb" id="sdFb" style="display:none;"></div>
+          </section>
 
           <div class="chapter-footer-review">
             <div class="chapter-footer-meta">
               <span class="chapter-footer-title">本专题复习打卡 · {{TITLE}}</span>
               <span class="chapter-footer-sub" id="reviewFooterSub">尚未打卡 · 点击右侧按钮记录本次复习</span>
             </div>
-            <button class="chip" id="reviewFooterBtn" type="button">✓ 标记今日已复习</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="chip active" id="chapterGauntletFooterBtn" href="gauntlet.html?stage={{TOPIC_ID}}">⚔️ 本章魔鬼过关</a>
+              <button class="chip" id="reviewFooterBtn" type="button">✓ 标记今日已复习</button>
+            </div>
           </div>
         </div>
       </main>
@@ -1461,7 +1707,9 @@
       </div>
       <div class="sheet-topics" id="sheetTopics"></div>
       <div class="sheet-actions">
-        <button class="chip active" id="sheetMuseBtn" type="button" style="justify-content:center;">＋ 复制 Muse 传图指令</button>
+        <a class="chip active" id="sheetGauntletBtn" href="gauntlet.html?stage={{TOPIC_ID}}" style="justify-content:center;">⚔️ 挑战本章魔鬼考核</a>
+        <button class="chip" id="sheetFocusBtn" type="button" style="justify-content:center;">📖 切换逐节精背模式</button>
+        <button class="chip" id="sheetMuseBtn" type="button" style="justify-content:center;">＋ 复制 Muse 传图指令</button>
         <button class="chip" id="sheetCmdBtn" type="button" style="justify-content:center;">⌕ 跨专题搜索</button>
         <button class="chip" id="sheetThemeBtn" type="button" style="justify-content:center;">◐ 切换明暗主题</button>
         <button class="chip" id="sheetMotionBtn" type="button" style="justify-content:center;">✦ 开关静谧动效</button>
@@ -1493,6 +1741,8 @@
     const TOPIC_TITLE = {{TITLE_JSON}};
     const TOPICS = {{TOPICS_JSON}};
     const SEARCH_INDEX = {{SEARCH_INDEX_JSON}};
+    const GAUNTLET_META = {{GAUNTLET_META_JSON}};
+    const CHAPTER_DRILL = {{CHAPTER_DRILL_JSON}};
     const root = document.documentElement;
     const workspace = document.getElementById('workspace');
     const docPane = document.getElementById('docPane');
@@ -2521,14 +2771,336 @@
         searchInput.blur();
       }
     });
-    // Keep review & star state synced on back-navigation (bfcache) and cross-tab edits
+    // --- Inline Audio Player (local assets/audio/*.mp3 + 0.8x/1.0x speed) ---
+    let activeAudioEl = null;
+    let activeAudioBtn = null;
+    let audioRate = 1.0;
+    const audioSpeedBtn = document.getElementById('audioSpeedBtn');
+    const allAudioBtns = docContent.querySelectorAll('.audio-play-btn');
+    if (allAudioBtns.length > 0 && audioSpeedBtn) {
+      audioSpeedBtn.style.display = '';
+      audioSpeedBtn.addEventListener('click', () => {
+        audioRate = audioRate === 1.0 ? 0.8 : 1.0;
+        audioSpeedBtn.textContent = audioRate === 0.8 ? '🐢 0.8x' : '🔊 1.0x';
+        if (activeAudioEl) activeAudioEl.playbackRate = audioRate;
+        showToast(audioRate === 0.8 ? '读音已切换至 0.8x 慢速跟读' : '读音已恢复 1.0x 正常语速');
+      });
+    }
+    docContent.addEventListener('click', (e) => {
+      const btn = e.target.closest('.audio-play-btn');
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const src = btn.getAttribute('data-audio');
+      if (!src) return;
+      if (activeAudioBtn === btn && activeAudioEl && !activeAudioEl.paused) {
+        activeAudioEl.pause();
+        btn.classList.remove('playing');
+        return;
+      }
+      if (activeAudioEl) {
+        activeAudioEl.pause();
+        if (activeAudioBtn) activeAudioBtn.classList.remove('playing');
+      }
+      const el = new Audio(src);
+      el.playbackRate = audioRate;
+      activeAudioEl = el;
+      activeAudioBtn = btn;
+      btn.classList.add('playing');
+      el.onended = () => btn.classList.remove('playing');
+      el.onerror = () => {
+        btn.classList.remove('playing');
+        showToast('音频加载失败，请确认已运行 npm run build');
+      };
+      el.play().catch(() => btn.classList.remove('playing'));
+    });
+
+    // --- Large Table Superpowers: Sticky First Column + Per-Column Independent Cloze ---
+    docContent.querySelectorAll('.table-wrap table').forEach((tbl) => {
+      const ths = tbl.querySelectorAll('thead th');
+      if (ths.length >= 3) tbl.classList.add('sticky-first-col');
+      ths.forEach((th, colIdx) => {
+        if (colIdx === 0) return;
+        th.classList.add('col-toggleable');
+        th.title = '点击单独遮罩/取消遮罩此列（专攻定向抽背）';
+        th.addEventListener('click', () => {
+          const nextMasked = !th.classList.contains('col-active');
+          th.classList.toggle('col-active', nextMasked);
+          tbl.querySelectorAll('tbody tr').forEach((tr) => {
+            const td = tr.children[colIdx];
+            if (!td) return;
+            td.classList.toggle('col-masked', nextMasked);
+            td.classList.remove('col-revealed');
+          });
+          showToast(nextMasked ? `已单独遮罩「${th.textContent.trim()}」列，点格揭晓` : `已取消遮罩「${th.textContent.trim()}」列`);
+        });
+      });
+      tbl.addEventListener('click', (e) => {
+        if (e.target.closest('.audio-play-btn')) return;
+        const td = e.target.closest('td.col-masked');
+        if (!td) return;
+        td.classList.toggle('col-revealed');
+      });
+    });
+
+    // --- Focus Section Mode (逐节精背) + Instant 2-Question Section Recall ---
+    const focusModeBtn = document.getElementById('focusModeBtn');
+    const heroFocusBtn = document.getElementById('heroFocusBtn');
+    const sheetFocusBtn = document.getElementById('sheetFocusBtn');
+    const focusBar = document.getElementById('focusBar');
+    const focusBarInfo = document.getElementById('focusBarInfo');
+    const focusPrevBtn = document.getElementById('focusPrevBtn');
+    const focusNextBtn = document.getElementById('focusNextBtn');
+    const focusDrillBtn = document.getElementById('focusDrillBtn');
+    const focusExitBtn = document.getElementById('focusExitBtn');
+    const sectionDrillBox = document.getElementById('sectionDrillBox');
+
+    const h2Groups = [];
+    (function buildH2Groups() {
+      const kids = Array.from(docContent.children);
+      let currentGroup = null;
+      for (const el of kids) {
+        if (el.tagName === 'H1') continue;
+        if (el.tagName === 'H2') {
+          currentGroup = {
+            title: el.textContent.replace(/[#☆★]/g, '').trim(),
+            slug: el.id || '',
+            slugs: new Set(el.id ? [el.id] : []),
+            nodes: [el],
+          };
+          h2Groups.push(currentGroup);
+        } else if (currentGroup) {
+          currentGroup.nodes.push(el);
+          if ((el.tagName === 'H3' || el.tagName === 'H4') && el.id) {
+            currentGroup.slugs.add(el.id);
+          }
+        }
+      }
+    })();
+
+    let focusActive = false;
+    let focusIndex = 0;
+
+    function applyFocusView() {
+      sectionDrillBox.classList.remove('open');
+      if (!focusActive || h2Groups.length === 0) {
+        h2Groups.forEach((g) => g.nodes.forEach((n) => n.classList.remove('focus-hidden')));
+        focusBar.classList.remove('open');
+        focusModeBtn?.classList.remove('active');
+        heroFocusBtn?.classList.remove('active');
+        return;
+      }
+      focusIndex = Math.max(0, Math.min(focusIndex, h2Groups.length - 1));
+      h2Groups.forEach((g, idx) => {
+        const hide = idx !== focusIndex;
+        g.nodes.forEach((n) => n.classList.toggle('focus-hidden', hide));
+      });
+      const cur = h2Groups[focusIndex];
+      focusBar.classList.add('open');
+      focusBarInfo.textContent = `逐节精背 · ${focusIndex + 1} / ${h2Groups.length} · ${cur.title}`;
+      focusPrevBtn.disabled = focusIndex === 0;
+      focusNextBtn.disabled = focusIndex === h2Groups.length - 1;
+      focusModeBtn?.classList.add('active');
+      heroFocusBtn?.classList.add('active');
+      docPane.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleFocusMode(forceState) {
+      if (h2Groups.length < 2) {
+        showToast('本章模块较少，直接精读即可');
+        return;
+      }
+      focusActive = typeof forceState === 'boolean' ? forceState : !focusActive;
+      applyFocusView();
+      if (focusActive) showToast(`已进入逐节精背（共 ${h2Groups.length} 节），每节看完可立刻快测 2 题`);
+    }
+
+    focusModeBtn?.addEventListener('click', () => toggleFocusMode());
+    heroFocusBtn?.addEventListener('click', () => toggleFocusMode());
+    sheetFocusBtn?.addEventListener('click', () => {
+      closeMobileSheet();
+      toggleFocusMode();
+    });
+    focusExitBtn?.addEventListener('click', () => toggleFocusMode(false));
+    focusPrevBtn?.addEventListener('click', () => {
+      if (focusIndex > 0) { focusIndex -= 1; applyFocusView(); }
+    });
+    focusNextBtn?.addEventListener('click', () => {
+      if (focusIndex < h2Groups.length - 1) { focusIndex += 1; applyFocusView(); }
+    });
+
+    function recordDrillMistake(q, wrongChoice) {
+      try {
+        const raw = localStorage.getItem('muse-grammar-mistakes');
+        const mistakes = raw ? JSON.parse(raw) : {};
+        const d = new Date();
+        const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const cardId = `drill::${q.id || `${TOPIC_ID}::${q.slug || 'sec'}`}`;
+        const prev = mistakes[cardId] || { wrongCount: 0 };
+        const pieces = String(q.prompt || '').split('____');
+        const parts = [];
+        if (pieces.length > 1) {
+          pieces.forEach((seg, idx) => {
+            if (seg) parts.push({ text: seg, isCloze: false });
+            if (idx < pieces.length - 1) parts.push({ text: q.answer, isCloze: true });
+          });
+        } else {
+          parts.push({ text: `${q.prompt} → `, isCloze: false });
+          parts.push({ text: q.answer, isCloze: true });
+        }
+        mistakes[cardId] = {
+          cardId,
+          topicId: TOPIC_ID,
+          topicTitle: TOPIC_TITLE,
+          heading: '逐节快测',
+          slug: q.slug || '',
+          parts,
+          wrongChoice: wrongChoice || '',
+          correctAnswer: q.answer,
+          why: q.why || '',
+          stage: 0,
+          wrongCount: (Number(prev.wrongCount) || 0) + 1,
+          lastDate: today,
+          nextReviewDate: today,
+        };
+        localStorage.setItem('muse-grammar-mistakes', JSON.stringify(mistakes));
+      } catch {}
+    }
+
+    // Inline 2-Question Section Recall Drill
+    let sdDeck = [];
+    let sdIdx = 0;
+    function startSectionDrill() {
+      if (!Array.isArray(CHAPTER_DRILL) || CHAPTER_DRILL.length === 0) {
+        showToast('本章暂无快测题，请直接挑战魔鬼考核');
+        return;
+      }
+      const curGroup = h2Groups[focusIndex];
+      const matched = curGroup
+        ? CHAPTER_DRILL.filter((q) => q.slug && curGroup.slugs.has(q.slug))
+        : [];
+      const pool = matched.length >= 2 ? matched : CHAPTER_DRILL;
+      sdDeck = pool.slice().sort(() => Math.random() - 0.5).slice(0, 2);
+      sdIdx = 0;
+      sectionDrillBox.classList.add('open');
+      renderSectionDrillCard();
+      sectionDrillBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function renderSectionDrillCard() {
+      const q = sdDeck[sdIdx];
+      if (!q) {
+        document.getElementById('sdTitle').textContent = '✅ 本节 2 题即时抽背完成！';
+        document.getElementById('sdPrompt').textContent = '趁热打铁效果最好：可以进入下一节，或直接发起本章魔鬼考核！';
+        document.getElementById('sdOpts').innerHTML = '';
+        document.getElementById('sdFb').style.display = 'none';
+        return;
+      }
+      document.getElementById('sdTitle').textContent = `🧠 即时记忆巩固抽背（${sdIdx + 1} / ${sdDeck.length}）`;
+      document.getElementById('sdPrompt').textContent = q.prompt;
+      const opts = (q.options || []).slice().sort(() => Math.random() - 0.5);
+      const optsEl = document.getElementById('sdOpts');
+      const fbEl = document.getElementById('sdFb');
+      fbEl.style.display = 'none';
+      optsEl.innerHTML = opts
+        .map((opt, i) => `<button type="button" class="sd-opt" data-idx="${i}">${escapeHtml(opt)}</button>`)
+        .join('');
+      optsEl.querySelectorAll('.sd-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const chosen = opts[Number(btn.dataset.idx)];
+          const ok = chosen === q.answer;
+          optsEl.querySelectorAll('.sd-opt').forEach((b, i) => {
+            b.disabled = true;
+            if (opts[i] === q.answer) b.classList.add('ok');
+            else if (opts[i] === chosen && !ok) b.classList.add('bad');
+          });
+          if (!ok) {
+            recordDrillMistake(q, chosen);
+          }
+          fbEl.style.display = 'block';
+          fbEl.innerHTML =
+            `<strong>${ok ? '✅ 记牢了！' : `❌ 踩坑了（正解：${escapeHtml(q.answer)}，已入错题本）`}</strong><br/>` +
+            `💡 ${escapeHtml(q.why || '')} ` +
+            `<button type="button" class="chip" id="sdNextBtn" style="margin-left:8px;">${sdIdx + 1 < sdDeck.length ? '下一题 →' : '完成本节抽背'}</button>`;
+          document.getElementById('sdNextBtn').addEventListener('click', () => {
+            sdIdx += 1;
+            renderSectionDrillCard();
+          });
+        });
+      });
+    }
+
+    focusDrillBtn?.addEventListener('click', startSectionDrill);
+    document.getElementById('sdCloseBtn')?.addEventListener('click', () => {
+      sectionDrillBox.classList.remove('open');
+    });
+
+    // --- Live Sync of Chapter Gauntlet Stage Badge & Linear Unlock CTA ---
+    function syncChapterGauntletUI() {
+      let progress = {};
+      try { progress = JSON.parse(localStorage.getItem('muse-grammar-gauntlet') || '{}'); } catch {}
+      const stages = Array.isArray(GAUNTLET_META) ? GAUNTLET_META : [];
+      const curIdx = stages.findIndex((s) => s.id === TOPIC_ID);
+      let highestCleared = -1;
+      for (let i = 0; i < stages.length; i += 1) {
+        if (progress[stages[i].id]?.status === 'cleared') highestCleared = i;
+        else break;
+      }
+      const unlockedIdx = Math.min(highestCleared + 1, Math.max(0, stages.length - 1));
+      const rec = progress[TOPIC_ID];
+      const cleared = Boolean(rec && rec.status === 'cleared');
+      const today = new Date();
+      const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+      const daysSince = rec?.lastPassedAt
+        ? Math.floor((new Date(`${todayIso}T00:00:00`) - new Date(`${rec.lastPassedAt}T00:00:00`)) / 86400000)
+        : 0;
+      const rusty = cleared && daysSince >= 7;
+      const unlocked = curIdx <= unlockedIdx || cleared;
+
+      const badge = document.getElementById('chapterStageBadge');
+      const hint = document.getElementById('chapterStageHint');
+      const btns = [
+        document.getElementById('chapterGauntletBtn'),
+        document.getElementById('chapterGauntletFooterBtn'),
+        document.getElementById('sheetGauntletBtn'),
+      ].filter(Boolean);
+
+      if (badge) badge.classList.remove('is-s', 'is-pass', 'is-rusty');
+      if (rusty) {
+        if (badge) { badge.textContent = '待保级 · RUSTY'; badge.classList.add('is-rusty'); }
+        if (hint) hint.textContent = `距上次通关已 ${daysSince} 天，建议打一场 5 题极速保级赛擦亮印章！`;
+        btns.forEach((a) => { a.href = `gauntlet.html?mode=maintain&stage=${TOPIC_ID}`; a.textContent = '🛡️ 5 题极速保级'; });
+      } else if (cleared) {
+        const rankLabel = rec.rank === 'S' ? 'S-RANK' : `${rec.rank || 'A'} · CLEARED`;
+        if (badge) { badge.textContent = rankLabel; badge.classList.add(rec.rank === 'S' ? 'is-s' : 'is-pass'); }
+        if (hint) hint.textContent = `已通关（最高 ${rec.bestScore || 100}%）· 点击表格任意表头可单列遮罩抽背`;
+        btns.forEach((a) => { a.href = `gauntlet.html?stage=${TOPIC_ID}`; a.textContent = '🔄 重刷冲 S 印章'; });
+      } else if (unlocked) {
+        if (badge) badge.textContent = `当前攻克 · STAGE ${String(curIdx >= 0 ? curIdx : 0).padStart(2, '0')}`;
+        if (hint) hint.textContent = '笔记背完后立刻发起 10 题魔鬼考核，通关解锁下一专题！';
+        btns.forEach((a) => { a.href = `gauntlet.html?stage=${TOPIC_ID}`; a.textContent = '⚔️ 发起本章魔鬼考核'; });
+      } else {
+        const nextStage = stages[unlockedIdx];
+        if (badge) badge.textContent = '🔒 考核未解锁';
+        if (hint) hint.textContent = `笔记可自由精读；正式考核需先线性通关 Stage ${String(nextStage?.order ?? 0).padStart(2, '0')} ${nextStage?.title || ''}`;
+        btns.forEach((a) => {
+          a.href = nextStage ? `gauntlet.html?stage=${nextStage.id}` : 'gauntlet.html';
+          a.textContent = `⚔️ 先去打 Stage ${String(nextStage?.order ?? 0).padStart(2, '0')}`;
+        });
+      }
+    }
+    syncChapterGauntletUI();
+
+    // Keep review, star & gauntlet state synced on back-navigation (bfcache) and cross-tab edits
     window.addEventListener('pageshow', () => {
       syncReviewUI();
       syncStarButtons();
+      syncChapterGauntletUI();
     });
     window.addEventListener('storage', (e) => {
       if (e.key === 'muse-grammar-reviews') syncReviewUI();
       if (e.key === 'muse-grammar-stars') syncStarButtons();
+      if (e.key === 'muse-grammar-gauntlet') syncChapterGauntletUI();
     });
   </script>
 </body>

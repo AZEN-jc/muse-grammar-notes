@@ -6,6 +6,7 @@ import { loadTopicsSchema } from './lint.mjs';
 import { extractMindmapMarkdown } from './mindmap-extractor.mjs';
 import { renderMarkdownToHtml, injectTemplate } from './renderer.mjs';
 import { createSlugger } from './slug.mjs';
+import { loadGauntletBank, buildGauntletBundle } from './quiz-extractor.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -280,6 +281,17 @@ export function extractClozeCards(raw, { id, title, order }) {
   return cards;
 }
 
+function countFilesRecursive(dir, ext = '') {
+  if (!fs.existsSync(dir)) return 0;
+  let total = 0;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) total += countFilesRecursive(full, ext);
+    else if (!ext || entry.name.toLowerCase().endsWith(ext)) total += 1;
+  }
+  return total;
+}
+
 export function buildAll(rootDir = ROOT_DIR) {
   const { topics } = loadTopicsSchema(rootDir);
   const notesDir = path.join(rootDir, 'notes');
@@ -288,11 +300,26 @@ export function buildAll(rootDir = ROOT_DIR) {
 
   const indexTemplate = fs.readFileSync(path.join(templatesDir, 'index.html'), 'utf8');
   const chapterTemplate = fs.readFileSync(path.join(templatesDir, 'chapter.html'), 'utf8');
+  const gauntletTemplatePath = path.join(templatesDir, 'gauntlet.html');
+  const gauntletTemplate = fs.existsSync(gauntletTemplatePath)
+    ? fs.readFileSync(gauntletTemplatePath, 'utf8')
+    : null;
 
   fs.rmSync(distDir, { recursive: true, force: true });
   fs.mkdirSync(distDir, { recursive: true });
 
+  // Copy local audio assets so inline playback works offline (file://) and on GitHub Pages CDN
+  const audioSrcDir = path.join(rootDir, 'assets', 'audio');
+  let audioAssetCount = 0;
+  if (fs.existsSync(audioSrcDir)) {
+    const audioDestDir = path.join(distDir, 'assets', 'audio');
+    fs.mkdirSync(path.dirname(audioDestDir), { recursive: true });
+    fs.cpSync(audioSrcDir, audioDestDir, { recursive: true });
+    audioAssetCount = countFilesRecursive(audioDestDir, '.mp3');
+  }
+
   const builtById = new Map();
+  const rawById = new Map();
   const allMnemonics = [];
   const allSearchEntries = [];
   const allClozeCards = [];
@@ -323,6 +350,7 @@ export function buildAll(rootDir = ROOT_DIR) {
       allSearchEntries.push(...extractSearchIndex(raw, topicMeta));
       allClozeCards.push(...extractClozeCards(raw, topicMeta));
 
+      rawById.set(id, raw);
       builtById.set(id, {
         ...meta,
         id,
@@ -357,6 +385,18 @@ export function buildAll(rootDir = ROOT_DIR) {
       };
     });
 
+  // Build deterministic Grammar Gauntlet bundle (MCQ + Trap + Blind-Typing)
+  const gauntletBank = loadGauntletBank(rootDir);
+  const gauntletBundle = buildGauntletBundle(mergedTopics, rawById, gauntletBank);
+  const stageById = new Map(gauntletBundle.stages.map((s) => [s.id, s]));
+  const gauntletMeta = gauntletBundle.stages.map((s) => ({
+    id: s.id,
+    title: s.title,
+    order: s.order,
+    counts: s.counts,
+  }));
+  const gauntletQuestionCount = gauntletBundle.stages.reduce((sum, s) => sum + s.counts.total, 0);
+
   allSearchEntries.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   const searchIndexScriptJson = safeJsonForScript(allSearchEntries);
   fs.writeFileSync(
@@ -369,6 +409,7 @@ export function buildAll(rootDir = ROOT_DIR) {
   for (const topic of mergedTopics) {
     if (!topic.built) continue;
     const note = builtById.get(topic.id);
+    const stageData = stageById.get(topic.id);
 
     const pillsHtml = mergedTopics
       .map((t) => {
@@ -383,6 +424,11 @@ export function buildAll(rootDir = ROOT_DIR) {
     const relatedLinksHtml = (topic.related || [])
       .map((rel) => `<a class="related-pill" href="${escapeHtml(rel.href)}">🔗 ${escapeHtml(rel.label)}</a>`)
       .join('\n              ');
+
+    // Compact chapter quick-drill pool for instant post-section recall inside Focus Mode
+    const chapterDrillPool = stageData
+      ? [...stageData.mcq.slice(0, 24), ...stageData.trap.slice(0, 6)]
+      : [];
 
     const chapterHtml = injectTemplate(chapterTemplate, {
       TOPIC_ID: escapeHtml(topic.id),
@@ -400,9 +446,22 @@ export function buildAll(rootDir = ROOT_DIR) {
       CONTENT_HTML: note.html,
       MINDMAP_JSON: safeJsonForScript(note.mindmapMd),
       SEARCH_INDEX_JSON: searchIndexScriptJson,
+      GAUNTLET_META_JSON: safeJsonForScript(gauntletMeta),
+      CHAPTER_DRILL_JSON: safeJsonForScript(chapterDrillPool),
     });
 
     fs.writeFileSync(path.join(distDir, `${topic.id}.html`), chapterHtml, 'utf8');
+  }
+
+  // Render dedicated Gauntlet Exam Arena page
+  const buildDate = new Date().toISOString().slice(0, 10);
+  if (gauntletTemplate) {
+    const gauntletHtml = injectTemplate(gauntletTemplate, {
+      GAUNTLET_DATA_JSON: safeJsonForScript(gauntletBundle),
+      TOPICS_JSON: safeJsonForScript(mergedTopics),
+      BUILD_DATE: buildDate,
+    });
+    fs.writeFileSync(path.join(distDir, 'gauntlet.html'), gauntletHtml, 'utf8');
   }
 
   // Render index page
@@ -411,16 +470,17 @@ export function buildAll(rootDir = ROOT_DIR) {
   const builtCount = mergedTopics.filter((t) => t.built).length;
   const totalCloze = mergedTopics.reduce((sum, t) => sum + t.clozeCount, 0);
   const totalWhy = mergedTopics.reduce((sum, t) => sum + t.whyCount, 0);
-  const buildDate = new Date().toISOString().slice(0, 10);
   const indexHtml = injectTemplate(indexTemplate, {
     TOPICS_JSON: safeJsonForScript(mergedTopics),
     MNEMONICS_JSON: safeJsonForScript(allMnemonics),
     CLOZE_DECK_JSON: safeJsonForScript(allClozeCards),
     SEARCH_INDEX_JSON: searchIndexScriptJson,
+    GAUNTLET_META_JSON: safeJsonForScript(gauntletMeta),
     TOTAL_TOPICS: mergedTopics.length,
     BUILT_COUNT: builtCount,
     TOTAL_CLOZE: totalCloze,
     TOTAL_WHY: totalWhy,
+    GAUNTLET_QUESTIONS: gauntletQuestionCount,
     BUILD_DATE: buildDate,
   });
 
@@ -431,6 +491,8 @@ export function buildAll(rootDir = ROOT_DIR) {
     builtCount,
     searchIndexCount: allSearchEntries.length,
     clozeDeckCount: allClozeCards.length,
+    gauntletQuestionCount,
+    audioAssetCount,
     distDir,
   };
 }
@@ -438,6 +500,6 @@ export function buildAll(rootDir = ROOT_DIR) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const result = buildAll(ROOT_DIR);
   console.log(
-    `✅ 构建成功: 已生成首页、${result.builtCount}/${result.totalTopics} 个专题页面及 ${result.searchIndexCount} 条搜索索引 -> ${path.relative(ROOT_DIR, result.distDir)}/`
+    `✅ 构建成功: 已生成首页、${result.builtCount}/${result.totalTopics} 个专题页、闯关考场（${result.gauntletQuestionCount} 题）、${result.audioAssetCount} 条本地读音及 ${result.searchIndexCount} 条搜索索引 -> ${path.relative(ROOT_DIR, result.distDir)}/`
   );
 }

@@ -1,0 +1,1035 @@
+{
+  "version": 1,
+  "topics": {
+    "00-phonetics": {
+      "mcq": [
+        {
+          "id": "bank-00-audio-1",
+          "prompt": "听读音，选出例词 he 核心元音对应的正确国际音标：",
+          "audio": "assets/audio/phonetics/he.mp3",
+          "options": ["/iː/", "/ɪ/", "/eɪ/", "/aɪ/"],
+          "answer": "/iː/",
+          "why": "he /hiː/ 含长元音 /iː/（带两点 ː，发音饱满拉长），区别于短元音 sit /sɪt/。",
+          "slug": "元音音标速记表单元音与双元音"
+        },
+        {
+          "id": "bank-00-audio-2",
+          "prompt": "听读音，判断例词 bag 中的核心元音音标是哪一个？",
+          "audio": "assets/audio/phonetics/bag.mp3",
+          "options": ["/æ/", "/e/", "/ɑː/", "/ʌ/"],
+          "answer": "/æ/",
+          "why": "bag /bæɡ/ 是大嘴梅花音 /æ/，区别于小嘴一指宽的 bed /bed/。",
+          "slug": "元音音标速记表单元音与双元音"
+        },
+        {
+          "id": "bank-00-audio-3",
+          "prompt": "听读音，判断例词 three 的词首咬舌辅音属于清辅音还是浊辅音？",
+          "audio": "assets/audio/phonetics/three.mp3",
+          "options": ["清辅音 /θ/（只吐气不震声带）", "浊辅音 /ð/（震动声带）", "清辅音 /s/", "浊辅音 /z/"],
+          "answer": "清辅音 /θ/（只吐气不震声带）",
+          "why": "咬舌双胞胎中，/θ/ 为清辅音只吐气（three），/ð/ 为浊辅音震声带（they）。",
+          "slug": "辅音音标速记表清浊对照"
+        },
+        {
+          "id": "bank-00-audio-4",
+          "prompt": "听读音，选出例词 mouse 的双元音音标：",
+          "audio": "assets/audio/phonetics/mouse.mp3",
+          "options": ["/aʊ/", "/əʊ/", "/ɔɪ/", "/ɪə/"],
+          "answer": "/aʊ/",
+          "why": "mouse /maʊs/ 发双元音 /aʊ/（“啊呜”），区别于 phone /fəʊn/ 的 /əʊ/。",
+          "slug": "元音音标速记表单元音与双元音"
+        }
+      ],
+      "trap": [
+        {
+          "id": "bank-00-trap-1",
+          "prompt": "判断正误：英语 48 个国际音标由 28 个元音和 20 个辅音组成。",
+          "options": [
+            "❌ 元音与辅音数量写反，应为 20 个元音 + 28 个辅音",
+            "✅ 表达完全正确，无错误",
+            "❌ 英语国际音标总数是 44 个而非 48 个",
+            "❌ 元音 26 个、辅音 22 个"
+          ],
+          "answer": "❌ 元音与辅音数量写反，应为 20 个元音 + 28 个辅音",
+          "why": "英语国际音标共 48 个：元音 20 个（声带振动、气流不受阻）+ 辅音 28 个（气流受阻）。",
+          "slug": "音标总览与分类"
+        },
+        {
+          "id": "bank-00-trap-2",
+          "prompt": "判断正误：three 与 they 中的 th 都发浊辅音 /ð/。",
+          "options": [
+            "❌ three 发清辅音 /θ/，只有 they 发浊辅音 /ð/",
+            "✅ 表达完全正确，无错误",
+            "❌ 两个词中的 th 都发清辅音 /θ/",
+            "❌ three 发 /s/，they 发 /z/"
+          ],
+          "answer": "❌ three 发清辅音 /θ/，只有 they 发浊辅音 /ð/",
+          "why": "口诀“咬舌双胞胎”：/θ/ 清音只吐气（three），/ð/ 浊音震声带（they）。",
+          "slug": "辅音音标速记表清浊对照"
+        },
+        {
+          "id": "bank-00-trap-3",
+          "prompt": "判断正误：开音节中元音字母常读字母本身音（如 cake /keɪk/、bike /baɪk/），闭音节常读短元音（如 bag /bæɡ/、sit /sɪt/）。",
+          "options": [
+            "✅ 表达完全正确，无错误",
+            "❌ 开音节读短元音，闭音节读字母本身音",
+            "❌ cake 和 bike 都属于闭音节",
+            "❌ sit 中的 i 读字母本身音 /aɪ/"
+          ],
+          "answer": "✅ 表达完全正确，无错误",
+          "why": "开音节读字母本身音、闭音节读短元音，重读闭音节词尾“辅元辅”双写规则正源于此。",
+          "slug": "音标总览与分类"
+        },
+        {
+          "id": "bank-00-trap-4",
+          "prompt": "判断正误：判断名词前用 a 还是 an，看的是单词首字母是不是 a/e/i/o/u。",
+          "options": [
+            "❌ 应看起始发音音素是否为元音音素，不看拼写字母",
+            "✅ 表达完全正确，无错误",
+            "❌ 只要不是辅音字母开头就一定用 an",
+            "❌ 只看单词最后一个音素"
+          ],
+          "answer": "❌ 应看起始发音音素是否为元音音素，不看拼写字母",
+          "why": "a/an 取决于第一个发音音素是否为元音音素（如 an hour / a university），而非字母拼写。",
+          "slug": "音标总览与分类"
+        }
+      ],
+      "typing": [
+        {
+          "id": "bank-00-type-1",
+          "prompt": "英语国际音标共有 ____ 个元音音标（填阿拉伯数字）。",
+          "answer": "20",
+          "accept": ["20"],
+          "why": "英语国际音标共 48 个，其中元音 20 个、辅音 28 个。",
+          "slug": "音标总览与分类"
+        },
+        {
+          "id": "bank-00-type-2",
+          "prompt": "英语国际音标共有 ____ 个辅音音标（填阿拉伯数字）。",
+          "answer": "28",
+          "accept": ["28"],
+          "why": "元音 20 个 + 辅音 28 个 = 48 个国际音标。",
+          "slug": "音标总览与分类"
+        },
+        {
+          "id": "bank-00-type-3",
+          "prompt": "听读音，盲打拼出对应例词（表示“鸟”，含长元音 /ɜː/）：____",
+          "audio": "assets/audio/phonetics/bird.mp3",
+          "answer": "bird",
+          "accept": ["bird"],
+          "why": "bird 音标为 /bɜːd/，是长元音 /ɜː/ 的典型例词。",
+          "slug": "元音音标速记表单元音与双元音"
+        },
+        {
+          "id": "bank-00-type-4",
+          "prompt": "听读音，盲打拼出对应例词（含清辅音咬舌音 /θ/，数字 3）：____",
+          "audio": "assets/audio/phonetics/three.mp3",
+          "answer": "three",
+          "accept": ["three"],
+          "why": "three /θriː/ 以清辅音咬舌音 /θ/ 开头。",
+          "slug": "辅音音标速记表清浊对照"
+        }
+      ]
+    },
+    "01-nouns": {
+      "trap": [
+        {
+          "id": "bank-01-trap-1",
+          "prompt": "判断正误：The number of students in our school are 2,000.",
+          "options": [
+            "❌ 谓语 are 错误，the number of 表“……的数量”谓语须用单数 is",
+            "✅ 此句完全正确，无语法错误",
+            "❌ students 应改为单数 student",
+            "❌ The number of 应改为 A number of"
+          ],
+          "answer": "❌ 谓语 are 错误，the number of 表“……的数量”谓语须用单数 is",
+          "why": "a number of（许多）+ 复数名词 → 谓语用复数；the number of（……的数量）核心词是单数 number → 谓语用单数。",
+          "slug": "量词结构与数量修饰语"
+        },
+        {
+          "id": "bank-01-trap-2",
+          "prompt": "判断正误：There are three woman doctors in that hospital.",
+          "options": [
+            "❌ woman doctors 错误，man/woman 修饰职业复数须前后都变：women doctors",
+            "✅ 此句完全正确，无语法错误",
+            "❌ doctors 应改为单数 doctor",
+            "❌ three 后应改为 woman's doctors"
+          ],
+          "answer": "❌ woman doctors 错误，man/woman 修饰职业复数须前后都变：women doctors",
+          "why": "man/woman 作定语修饰名词变复数时，前后两个名词必须同时变复数（women doctors / men teachers）。",
+          "slug": "复合名词复数变化"
+        },
+        {
+          "id": "bank-01-trap-3",
+          "prompt": "判断正误：Large quantities of water are wasted every day.",
+          "options": [
+            "✅ 此句完全正确，无语法错误",
+            "❌ water 不可数，are 必须改为 is",
+            "❌ quantities 不能修饰不可数名词 water",
+            "❌ Large quantities of 后必须接可数复数"
+          ],
+          "answer": "✅ 此句完全正确，无语法错误",
+          "why": "quantities of 无论后接可数还是不可数名词，谓语动词都由复数核心词 quantities 决定，一律用复数！",
+          "slug": "量词结构与数量修饰语"
+        },
+        {
+          "id": "bank-01-trap-4",
+          "prompt": "判断正误：He gave me many useful advices yesterday.",
+          "options": [
+            "❌ advices 错误，advice 是不可数名词，不能加 s 也不能用 many 修饰",
+            "✅ 此句完全正确，无语法错误",
+            "❌ useful 应改为 usefully",
+            "❌ gave 应改为 given"
+          ],
+          "answer": "❌ advices 错误，advice 是不可数名词，不能加 s 也不能用 many 修饰",
+          "why": "advice / information / news / furniture 等为高频不可数名词，表数量需用 much 或 a piece of。",
+          "slug": "常见不可数名词与双性名词"
+        }
+      ],
+      "typing": [
+        {
+          "id": "bank-01-type-1",
+          "prompt": "写出复数形式：woman doctor → ____",
+          "answer": "women doctors",
+          "accept": ["women doctors"],
+          "why": "man/woman 修饰名词变复数，前后两个词必须同时变复数。",
+          "slug": "复合名词复数变化"
+        },
+        {
+          "id": "bank-01-type-2",
+          "prompt": "写出正确复数（以 f/fe 结尾的例外词）：roof（屋顶）→ ____",
+          "answer": "roofs",
+          "accept": ["roofs"],
+          "why": "roof / chief / belief / gulf 等以 f 结尾的词直接加 -s，不改 ves。",
+          "slug": "规则变化"
+        },
+        {
+          "id": "bank-01-type-3",
+          "prompt": "填入正确介词：the key ____ success（成功的关键）",
+          "answer": "to",
+          "accept": ["to"],
+          "why": "the key / answer / solution / entrance 后表示“……的”固定搭配介词 to，不用 of。",
+          "slug": "of-所有格与特殊介词-to"
+        },
+        {
+          "id": "bank-01-type-4",
+          "prompt": "写出不规则复数形式：mouse（老鼠）→ ____",
+          "answer": "mice",
+          "accept": ["mice"],
+          "why": "mouse 复数为不规则变化 mice（同 foot→feet、tooth→teeth）。",
+          "slug": "不规则变化与特殊复数"
+        }
+      ]
+    },
+    "02-pronouns": {
+      "trap": [
+        {
+          "id": "bank-02-trap-1",
+          "prompt": "判断正误：I think that important to learn English well.",
+          "options": [
+            "❌ that 错误，形式宾语只能用 it（I think it important to...）",
+            "✅ 此句完全正确，无语法错误",
+            "❌ to learn 应改为 learning",
+            "❌ important 应改为 importantly"
+          ],
+          "answer": "❌ that 错误，形式宾语只能用 it（I think it important to...）",
+          "why": "形式主语和形式宾语位置只能用 it，绝不能用 that 或 this 替代。",
+          "slug": "it-核心句型形式主语与形式宾语"
+        },
+        {
+          "id": "bank-02-trap-2",
+          "prompt": "判断正误：It is very foolish for you to believe his words.",
+          "options": [
+            "❌ for 错误，foolish 评价人的品质，应改为 of you",
+            "✅ 此句完全正确，无语法错误",
+            "❌ to believe 应改为 believing",
+            "❌ foolish 应改为 more foolish"
+          ],
+          "answer": "❌ for 错误，foolish 评价人的品质，应改为 of you",
+          "why": "形容词夸/骂人本身品质（kind/foolish/careless/wise）用 of sb.；评价事情本身（difficult/important）用 for sb.。",
+          "slug": "it-核心句型形式主语与形式宾语"
+        },
+        {
+          "id": "bank-02-trap-3",
+          "prompt": "判断正误：The weather in Beijing is colder than that in Shanghai.",
+          "options": [
+            "✅ 此句完全正确，无语法错误",
+            "❌ that 应改为 it",
+            "❌ that 应改为 those",
+            "❌ colder 应改为 more cold"
+          ],
+          "answer": "✅ 此句完全正确，无语法错误",
+          "why": "同类异物比较中，替代前面出现的不可数名词 weather（单数），必须用 that。",
+          "slug": "替代词辨析that-vs-those-vs-the-one-vs-it"
+        },
+        {
+          "id": "bank-02-trap-4",
+          "prompt": "判断正误：I have two sisters; one is a teacher, and another is a doctor.",
+          "options": [
+            "❌ another 错误，两者中的“另一个”必须用 the other",
+            "✅ 此句完全正确，无语法错误",
+            "❌ another 应改为 others",
+            "❌ one 应改为 the one"
+          ],
+          "answer": "❌ another 错误，两者中的“另一个”必须用 the other",
+          "why": "固定范围只有两者时，特指另一个必须用 one ... the other；another 用于三者及以上泛指“又一个”。",
+          "slug": "other-others-the-other-the-others-another"
+        }
+      ],
+      "typing": [
+        {
+          "id": "bank-02-type-1",
+          "prompt": "形式宾语填空：I find ____ necessary to take notes in class.",
+          "answer": "it",
+          "accept": ["it"],
+          "why": "think / find / feel / consider / make + it + adj./n. + to do sth.，形式宾语永远只用 it。",
+          "slug": "it-核心句型形式主语与形式宾语"
+        },
+        {
+          "id": "bank-02-type-2",
+          "prompt": "评价人的品质：It is very kind ____ you to help me.",
+          "answer": "of",
+          "accept": ["of"],
+          "why": "kind 评价的是“你这个人善良”（You are kind），故用介词 of。",
+          "slug": "it-核心句型形式主语与形式宾语"
+        },
+        {
+          "id": "bank-02-type-3",
+          "prompt": "填入正确不定代词（两者都不）：____ of my parents is a doctor.",
+          "answer": "Neither",
+          "accept": ["neither"],
+          "why": "两者全否定用 neither，且 neither of + 复数名词常接单数谓语。",
+          "slug": "数量范围矩阵all-none-both-either-neither"
+        },
+        {
+          "id": "bank-02-type-4",
+          "prompt": "填入同类异物复数替代词：The apples here are sweeter than ____ in that shop.",
+          "answer": "those",
+          "accept": ["those"],
+          "why": "同类异物比较中，替代前面的复数名词 apples 必须用 those。",
+          "slug": "替代词辨析that-vs-those-vs-the-one-vs-it"
+        }
+      ]
+    },
+    "03-numerals": {
+      "trap": [
+        {
+          "id": "bank-03-trap-1",
+          "prompt": "判断正误：Two thirds of the water are polluted.",
+          "options": [
+            "❌ are 错误，分数 + of + 名词作主语看 of 后名词，water 不可数须用 is",
+            "✅ 此句完全正确，无语法错误",
+            "❌ Two thirds 应改为 Two third",
+            "❌ polluted 应改为 polluting"
+          ],
+          "answer": "❌ are 错误，分数 + of + 名词作主语看 of 后名词，water 不可数须用 is",
+          "why": "分数/百分数 + of + 名词作主语时，谓语单复数完全由 of 后面的名词决定。",
+          "slug": "分数表达公式与主谓一致"
+        },
+        {
+          "id": "bank-03-trap-2",
+          "prompt": "判断正误：There are two hundreds students in the hall.",
+          "options": [
+            "❌ two hundreds 错误，有具体数字表确数时 hundred 不加 s",
+            "✅ 此句完全正确，无语法错误",
+            "❌ 应在 hundreds 后补上 of",
+            "❌ students 应改为单数 student"
+          ],
+          "answer": "❌ two hundreds 错误，有具体数字表确数时 hundred 不加 s",
+          "why": "确数用单数（two hundred），只有表概数时才加 -s 并与 of 连用（hundreds of）。",
+          "slug": "确数与概数hundred-thousand-dozen-score"
+        },
+        {
+          "id": "bank-03-trap-3",
+          "prompt": "判断正误：I want to try a second time because I failed the first time.",
+          "options": [
+            "✅ 此句完全正确，无语法错误",
+            "❌ a second 错误，序数词前必须用 the",
+            "❌ time 应改为复数 times",
+            "❌ second 应改为 two"
+          ],
+          "answer": "✅ 此句完全正确，无语法错误",
+          "why": "a/an + 序数词不强调排名，表示“再一、又一”（a second time = 又一次）。",
+          "slug": "序数词前用-the-还是-aan"
+        },
+        {
+          "id": "bank-03-trap-4",
+          "prompt": "判断正误：She became famous in her thirty.",
+          "options": [
+            "❌ thirty 错误，“某人几十多岁”须用整十基数词复数 in her thirties",
+            "✅ 此句完全正确，无语法错误",
+            "❌ her 应改为 the",
+            "❌ in 应改为 at"
+          ],
+          "answer": "❌ thirty 错误，“某人几十多岁”须用整十基数词复数 in her thirties",
+          "why": "表示“在某人几十多岁时”固定结构为 in one's + 整十基数词复数（in her thirties）。",
+          "slug": "时间日期与年龄表达"
+        }
+      ],
+      "typing": [
+        {
+          "id": "bank-03-type-1",
+          "prompt": "写出序数词正确拼写（八去 t）：eight → ____",
+          "answer": "eighth",
+          "accept": ["eighth"],
+          "why": "基变序口诀：八去 t（eighth）、九去 e（ninth）。",
+          "slug": "基数词变序数词规则"
+        },
+        {
+          "id": "bank-03-type-2",
+          "prompt": "写出序数词正确拼写（ve 用 f 替）：twelve → ____",
+          "answer": "twelfth",
+          "accept": ["twelfth"],
+          "why": "ve 变 f 再加 -th：five → fifth，twelve → twelfth。",
+          "slug": "基数词变序数词规则"
+        },
+        {
+          "id": "bank-03-type-3",
+          "prompt": "写出整十基数词正确拼写（40，易错！）：____",
+          "answer": "forty",
+          "accept": ["forty"],
+          "why": "40 拼作 forty（没有字母 u！区别于 four / fourteen）。",
+          "slug": "基数词拼写速览"
+        },
+        {
+          "id": "bank-03-type-4",
+          "prompt": "用英文写出分数 2/5：two ____",
+          "answer": "fifths",
+          "accept": ["fifths"],
+          "why": "分子用基数词、分母用序数词；分子大于 1 时分母加 -s。",
+          "slug": "分数表达公式与主谓一致"
+        }
+      ]
+    },
+    "04-articles": {
+      "trap": [
+        {
+          "id": "bank-04-trap-1",
+          "prompt": "判断正误：He is an university student and an honest boy.",
+          "options": [
+            "❌ an university 错误，university 以辅音音素 /j/ 开头，应用 a university",
+            "✅ 此句完全正确，无语法错误",
+            "❌ an honest 错误，h 为辅音字母应用 a honest",
+            "❌ 两处 an 都应改为 the"
+          ],
+          "answer": "❌ an university 错误，university 以辅音音素 /j/ 开头，应用 a university",
+          "why": "a/an 看起始音素不看字母：university /ˌjuːnɪˈvɜːsəti/ 辅音音素开头用 a；honest 字母 h 不发音用 an。",
+          "slug": "不定冠词核心用法"
+        },
+        {
+          "id": "bank-04-trap-2",
+          "prompt": "判断正误：She likes playing piano while her brother plays the basketball.",
+          "options": [
+            "❌ 两处冠词全反：乐器前须加 the（play the piano），球类前用零冠词（play basketball）",
+            "✅ 此句完全正确，无语法错误",
+            "❌ 乐器和球类前都必须加 the",
+            "❌ 乐器和球类前都必须用零冠词"
+          ],
+          "answer": "❌ 两处冠词全反：乐器前须加 the（play the piano），球类前用零冠词（play basketball）",
+          "why": "西洋乐器前加定冠词 the（play the piano），球类、棋类与三餐前一律用零冠词。",
+          "slug": "零冠词规则"
+        },
+        {
+          "id": "bank-04-trap-3",
+          "prompt": "判断正误：He was ill and stayed in hospital for a week.",
+          "options": [
+            "✅ 此句完全正确，无语法错误",
+            "❌ in hospital 漏了 the，应改为 in the hospital",
+            "❌ for a week 应改为 in a week",
+            "❌ ill 应改为 sickly"
+          ],
+          "answer": "✅ 此句完全正确，无语法错误",
+          "why": "无 the 表核心功能（in hospital = 生病住院），加 the 仅表地点（in the hospital = 在医院里办事/探病）。",
+          "slug": "有无-the-的高频短语辨析"
+        },
+        {
+          "id": "bank-04-trap-4",
+          "prompt": "判断正误：The rich is not always happier than the poor.",
+          "options": [
+            "❌ 谓语 is 错误，the + 形容词表示一类人，谓语须用复数 are",
+            "✅ 此句完全正确，无语法错误",
+            "❌ The rich 应改为 A rich",
+            "❌ happier 应改为 more happy"
+          ],
+          "answer": "❌ 谓语 is 错误，the + 形容词表示一类人，谓语须用复数 are",
+          "why": "the + 形容词（the rich / the poor / the young）泛指一类人，作主语时谓语动词用复数。",
+          "slug": "定冠词-the-核心用法汇总"
+        }
+      ],
+      "typing": [
+        {
+          "id": "bank-04-type-1",
+          "prompt": "填入不定冠词 a 或 an：____ useful book",
+          "answer": "a",
+          "accept": ["a"],
+          "why": "useful 以半元音/辅音音素 /j/ 开头，用 a 不用 an。",
+          "slug": "不定冠词核心用法"
+        },
+        {
+          "id": "bank-04-type-2",
+          "prompt": "填入不定冠词 a 或 an：half ____ hour（半小时）",
+          "answer": "an",
+          "accept": ["an"],
+          "why": "hour 中字母 h 不发音，以元音音素 /aʊ/ 开头，用 an。",
+          "slug": "不定冠词核心用法"
+        },
+        {
+          "id": "bank-04-type-3",
+          "prompt": "补全固定短语（表示“掌管、负责”，不用 the）：in ____ of",
+          "answer": "charge",
+          "accept": ["charge"],
+          "why": "in charge of 表主动“负责、掌管”；in the charge of 表被动“由……掌管”。",
+          "slug": "有无-the-的高频短语辨析"
+        },
+        {
+          "id": "bank-04-type-4",
+          "prompt": "补全弹奏乐器表达（拉小提琴）：play ____ violin",
+          "answer": "the",
+          "accept": ["the"],
+          "why": "西洋乐器前必须加定冠词 the。",
+          "slug": "定冠词-the-核心用法汇总"
+        }
+      ]
+    },
+    "05-verbs": {
+      "trap": [
+        {
+          "id": "bank-05-trap-1",
+          "prompt": "判断正误：The rose smells sweetly and you look happily today.",
+          "options": [
+            "❌ sweetly 与 happily 错误，感官系动词后须接形容词 sweet / happy 作表语",
+            "✅ 此句完全正确，无语法错误",
+            "❌ smells 应改为 is smelling",
+            "❌ look 应改为 look at"
+          ],
+          "answer": "❌ sweetly 与 happily 错误，感官系动词后须接形容词 sweet / happy 作表语",
+          "why": "口诀“形修名（或作表语），副修动”：感官系动词 smell / look 后必须接形容词作表语。",
+          "slug": "系动词link-verbs六大类"
+        },
+        {
+          "id": "bank-05-trap-2",
+          "prompt": "判断正误：I have finished my homework for two hours.",
+          "options": [
+            "❌ finish 为非延续性动词，不可直接与 for + 时间段连用",
+            "✅ 此句完全正确，无语法错误",
+            "❌ have 应改为 has",
+            "❌ for two hours 应改为 since two hours"
+          ],
+          "answer": "❌ finish 为非延续性动词，不可直接与 for + 时间段连用",
+          "why": "瞬间动作（finish/die/leave/borrow/buy）没有持续过程，不能直接搭 for + 时间段。",
+          "slug": "延续性动词与非延续性动词"
+        },
+        {
+          "id": "bank-05-trap-3",
+          "prompt": "判断正误：He couldn't be Tom, because Tom has gone to America.",
+          "options": [
+            "✅ 此句完全正确，无语法错误",
+            "❌ couldn't 表推测只能改为 mustn't",
+            "❌ has gone 应改为 has been",
+            "❌ be 应改为 is"
+          ],
+          "answer": "✅ 此句完全正确，无语法错误",
+          "why": "否定推测“一定不……”用 can't / couldn't，绝不用 mustn't（mustn't 只表“禁止”）。",
+          "slug": "情态动词modal-verbs"
+        },
+        {
+          "id": "bank-05-trap-4",
+          "prompt": "判断正误：She told me that it may be true.",
+          "options": [
+            "❌ 主句为过去时 told，宾语从句中情态动词 may 应呼应为过去式 might",
+            "✅ 此句完全正确，无语法错误",
+            "❌ be 应改为 was",
+            "❌ told 应改为 said"
+          ],
+          "answer": "❌ 主句为过去时 told，宾语从句中情态动词 may 应呼应为过去式 might",
+          "why": "主句过去时，宾语从句时态呼应：may → might、can → could、will → would。",
+          "slug": "情态动词modal-verbs"
+        }
+      ],
+      "typing": [
+        {
+          "id": "bank-05-type-1",
+          "prompt": "写出正确过去分词（A-B-C 型，易错！）：wake - woke - ____",
+          "answer": "woken",
+          "accept": ["woken"],
+          "why": "wake 的三态是 wake - woke - woken（不是 waken）。",
+          "slug": "不规则动词分类记忆表"
+        },
+        {
+          "id": "bank-05-type-2",
+          "prompt": "写出动词 -ing 形式（ie 改 y）：die → ____",
+          "answer": "dying",
+          "accept": ["dying"],
+          "why": "以 ie 结尾变 -ing 改 ie 为 y：die → dying、lie → lying、tie → tying。",
+          "slug": "动词的-ing-形式"
+        },
+        {
+          "id": "bank-05-type-3",
+          "prompt": "瞬间动词换延续替身（搭时间段）：borrow → ____",
+          "answer": "keep",
+          "accept": ["keep"],
+          "why": "常用替身口诀：borrow → keep、buy → have、leave → be away、die → be dead。",
+          "slug": "延续性动词与非延续性动词"
+        },
+        {
+          "id": "bank-05-type-4",
+          "prompt": "重读闭音节过去式（双写尾字母）：prefer → ____",
+          "answer": "preferred",
+          "accept": ["preferred"],
+          "why": "重读闭音节（辅元辅）双写尾字母加 -ed：prefer → preferred、admit → admitted。",
+          "slug": "过去式与过去分词规则变化"
+        }
+      ]
+    },
+    "06-sentences": {
+      "trap": [
+        {
+          "id": "bank-06-trap-1",
+          "prompt": "判断正误：Does he goes to school at 7:00 every day?",
+          "options": [
+            "❌ goes 错误，助动词 Does 扛了三单后，实义动词须退回原形 go",
+            "✅ 此句完全正确，无语法错误",
+            "❌ Does 应改为 Is",
+            "❌ at 7:00 应改为 in 7:00"
+          ],
+          "answer": "❌ goes 错误，助动词 Does 扛了三单后，实义动词须退回原形 go",
+          "why": "用 Do/Does/Did 构成疑问或否定句时，后面的实义动词一律还原为动词原形。",
+          "slug": "特殊疑问句两大语序公式"
+        },
+        {
+          "id": "bank-06-trap-2",
+          "prompt": "判断正误：He seldom goes out, doesn't he?",
+          "options": [
+            "❌ doesn't he 错误，seldom 属隐性否定词，视为前否后肯，应用 does he",
+            "✅ 此句完全正确，无语法错误",
+            "❌ doesn't he 应改为 isn't he",
+            "❌ goes 应改为 go"
+          ],
+          "answer": "❌ doesn't he 错误，seldom 属隐性否定词，视为前否后肯，应用 does he",
+          "why": "陈述句含 hardly / seldom / rarely / few / little / never 时视为前否，附加问句用肯定。",
+          "slug": "反意疑问句避坑要点"
+        },
+        {
+          "id": "bank-06-trap-3",
+          "prompt": "判断正误：What useful advice it is!",
+          "options": [
+            "✅ 此句完全正确，无语法错误",
+            "❌ 漏了不定冠词，应为 What a useful advice",
+            "❌ What 应改为 How",
+            "❌ it is 应倒装为 is it"
+          ],
+          "answer": "✅ 此句完全正确，无语法错误",
+          "why": "去主谓看尾词为名词 advice 用 What；且 advice 是不可数名词，绝不能加 a/an。",
+          "slug": "感叹句与祈使句"
+        },
+        {
+          "id": "bank-06-trap-4",
+          "prompt": "判断正误：I give a gift you on your birthday.",
+          "options": [
+            "❌ 双宾语语序颠倒，应为“间人直物” I give you a gift（或 give a gift to you）",
+            "✅ 此句完全正确，无语法错误",
+            "❌ give 应改为 gives",
+            "❌ on your birthday 应改为 in your birthday"
+          ],
+          "answer": "❌ 双宾语语序颠倒，应为“间人直物” I give you a gift（或 give a gift to you）",
+          "why": "主谓双宾口诀“间人直物”：间接宾语（人）在前，直接宾语（物）在后。",
+          "slug": "五大基本句型"
+        }
+      ],
+      "typing": [
+        {
+          "id": "bank-06-type-1",
+          "prompt": "反意疑问句填空：Let's go for a walk, ____?",
+          "answer": "shall we",
+          "accept": ["shall we"],
+          "why": "Let's ... 附加问句固定用 shall we；Let us ... 及其他祈使句用 will you。",
+          "slug": "反意疑问句避坑要点"
+        },
+        {
+          "id": "bank-06-type-2",
+          "prompt": "感叹句填空（What 或 How）：____ fine the day is!",
+          "answer": "How",
+          "accept": ["how"],
+          "why": "去主谓（the day is）后尾词为形容词 fine（形副独立），故用 How。",
+          "slug": "感叹句与祈使句"
+        },
+        {
+          "id": "bank-06-type-3",
+          "prompt": "祈使句并列将来时填空（and 或 or）：Close the window, ____ you will catch a cold.",
+          "answer": "or",
+          "accept": ["or"],
+          "why": "or 表反面警告“否则就……”，and 表顺承“那么就……”。",
+          "slug": "祈使句四大开头与并列句型"
+        },
+        {
+          "id": "bank-06-type-4",
+          "prompt": "填入正确否定缩写形式（will not）：____",
+          "answer": "won't",
+          "accept": ["won't"],
+          "why": "will not 的标准缩写是 won't（特殊拼写）。",
+          "slug": "一般疑问句与否定句变换规则"
+        }
+      ]
+    },
+    "07-adjectives-adverbs": {
+      "trap": [
+        {
+          "id": "bank-07-trap-1",
+          "prompt": "判断正误：We are inferior than others in other aspects.",
+          "options": [
+            "❌ than 错误，inferior 自带比较义，后须接介词 to（inferior to）",
+            "✅ 此句完全正确，无语法错误",
+            "❌ inferior 前应加 more",
+            "❌ others 应改为 other"
+          ],
+          "answer": "❌ than 错误，inferior 自带比较义，后须接介词 to（inferior to）",
+          "why": "superior / inferior / senior / junior / prior 源自拉丁比较级，绝不与 than 连用，固定搭 to。",
+          "slug": "考点-6自带比较意义接-to-的五大词"
+        },
+        {
+          "id": "bank-07-trap-2",
+          "prompt": "判断正误：He is more funnier than humorous.",
+          "options": [
+            "❌ more funnier 双重比较级错误，“与其说B不如说A”须用 more + 原级：more funny than humorous",
+            "✅ 此句完全正确，无语法错误",
+            "❌ humorous 应改为 more humorous",
+            "❌ 应在 more 后加上 of"
+          ],
+          "answer": "❌ more funnier 双重比较级错误，“与其说B不如说A”须用 more + 原级：more funny than humorous",
+          "why": "形容词性质取舍用 more + 形容词原级 A + than + 形容词原级 B，绝不加 of 也不加 -er。",
+          "slug": "考点-5与其说是-b不如说是-a"
+        },
+        {
+          "id": "bank-07-trap-3",
+          "prompt": "判断正误：China is twenty-five times the size of Japan.",
+          "options": [
+            "✅ 此句完全正确，无语法错误",
+            "❌ the size of 应改为 the large of",
+            "❌ twenty-five times 应放在句尾",
+            "❌ size 前不能加定冠词 the"
+          ],
+          "answer": "✅ 此句完全正确，无语法错误",
+          "why": "倍数名词句型：A + 谓语 + 倍数 + the + 名词（large→size）+ of + B。",
+          "slug": "倍数表达法三大核心句型"
+        },
+        {
+          "id": "bank-07-trap-4",
+          "prompt": "判断正误：This book is very more interesting than that one.",
+          "options": [
+            "❌ very 不能修饰比较级，应改为 much / far / even / a lot",
+            "✅ 此句完全正确，无语法错误",
+            "❌ more interesting 应改为 interestinger",
+            "❌ than 应改为 to"
+          ],
+          "answer": "❌ very 不能修饰比较级，应改为 much / far / even / a lot",
+          "why": "very 只能修饰原级；修饰比较级请认准 much / even / far / a lot / a bit / rather / still。",
+          "slug": "考点-2修饰比较级的程度副词"
+        }
+      ],
+      "typing": [
+        {
+          "id": "bank-07-type-1",
+          "prompt": "填入自带比较义词的固定介词：be superior ____",
+          "answer": "to",
+          "accept": ["to"],
+          "why": "superior / inferior / senior / junior / prior 一律接介词 to。",
+          "slug": "考点-6自带比较意义接-to-的五大词"
+        },
+        {
+          "id": "bank-07-type-2",
+          "prompt": "形名转换（用于倍数句型 the + n. + of）：deep → ____",
+          "answer": "depth",
+          "accept": ["depth"],
+          "why": "高频形名转换：large→size, long→length, wide→width, high→height, deep→depth。",
+          "slug": "高频形容词转名词对照表"
+        },
+        {
+          "id": "bank-07-type-3",
+          "prompt": "双比较级辨析（抽象“进一步的”）：I'll go abroad for ____ study.",
+          "answer": "further",
+          "accept": ["further"],
+          "why": "farther 表具体空间距离更远；further 表抽象程度“更进一步”。",
+          "slug": "不规则变化与双比较级辨析"
+        },
+        {
+          "id": "bank-07-type-4",
+          "prompt": "规则变化易错词（few 末尾 w 不双写）：few 的比较级是 ____",
+          "answer": "fewer",
+          "accept": ["fewer"],
+          "why": "few 读 /fjuː/ 非重读闭音节辅元辅，直接加 -er 变为 fewer。",
+          "slug": "规则变化四大类"
+        }
+      ]
+    },
+    "08-prepositions": {
+      "trap": [
+        {
+          "id": "bank-08-trap-1",
+          "prompt": "判断正误：She walked pass the shop without noticing me.",
+          "options": [
+            "❌ pass 是动词，跟在 walked 后表示“旁过”须用介词 past",
+            "✅ 此句完全正确，无语法错误",
+            "❌ noticing 应改为 notice",
+            "❌ without 应改为 with"
+          ],
+          "answer": "❌ pass 是动词，跟在 walked 后表示“旁过”须用介词 past",
+          "why": "pass 是动词直接作谓语（passed the shop）；past 是介词（walked past the shop）。",
+          "slug": "穿过与前后位置辨析"
+        },
+        {
+          "id": "bank-08-trap-2",
+          "prompt": "判断正误：Despite of the heavy rain, they arrived on time.",
+          "options": [
+            "❌ Despite 后不能加 of，应改为 Despite the heavy rain 或 In spite of the heavy rain",
+            "✅ 此句完全正确，无语法错误",
+            "❌ on time 应改为 in time",
+            "❌ arrived 应改为 reached"
+          ],
+          "answer": "❌ Despite 后不能加 of，应改为 Despite the heavy rain 或 In spite of the heavy rain",
+          "why": "despite 本身即为介词（= in spite of），绝不能再冗余地加上 of！",
+          "slug": "七大功能高频介词短语总表"
+        },
+        {
+          "id": "bank-08-trap-3",
+          "prompt": "判断正误：Your writing is good except for a few spelling mistakes.",
+          "options": [
+            "✅ 此句完全正确，无语法错误",
+            "❌ except for 应改为 except that",
+            "❌ except for 应改为 besides",
+            "❌ a few 应改为 a little"
+          ],
+          "answer": "✅ 此句完全正确，无语法错误",
+          "why": "整体肯定、局部挑瑕疵（非同类），接名词短语用 except for，接完整句子才用 except that。",
+          "slug": "except-besides-except-for-except-that"
+        },
+        {
+          "id": "bank-08-trap-4",
+          "prompt": "判断正误：China is a country with a five-thousand years history.",
+          "options": [
+            "❌ years 错误，带连字符作前置复合定语名词须用单数 five-thousand-year",
+            "✅ 此句完全正确，无语法错误",
+            "❌ with 应改为 by",
+            "❌ a 应改为 an"
+          ],
+          "answer": "❌ years 错误，带连字符作前置复合定语名词须用单数 five-thousand-year",
+          "why": "“数词-名词”连字符复合形容词作前置定语时，中间名词一律用单数（five-thousand-year）。",
+          "slug": "by-in-with-without-核心用法"
+        }
+      ],
+      "typing": [
+        {
+          "id": "bank-08-type-1",
+          "prompt": "拼出表示“在……下（表面接触）”的介词：____",
+          "answer": "beneath",
+          "accept": ["beneath"],
+          "why": "接触上下用 on / beneath；垂直不接触用 over / under；非垂直用 above / below。",
+          "slug": "上下六维立体方位对比"
+        },
+        {
+          "id": "bank-08-type-2",
+          "prompt": "填入方位介词（日本与中国境外分离）：Japan is ____ the east of China.",
+          "answer": "to",
+          "accept": ["to"],
+          "why": "地理方位三层模型：境内 in、境外接壤 on、境外分离 to。",
+          "slug": "地理方位in-on-to与场所大小in-at"
+        },
+        {
+          "id": "bank-08-type-3",
+          "prompt": "填入表示“步行”的固定短语（两词，不是 by foot！）：____",
+          "answer": "on foot",
+          "accept": ["on foot"],
+          "why": "乘交通工具多用 by + 无冠词工具，唯独“步行”固定为 on foot。",
+          "slug": "by-in-with-without-核心用法"
+        },
+        {
+          "id": "bank-08-type-4",
+          "prompt": "补全“不久之后”（两词）：I will come here ____.",
+          "answer": "before long",
+          "accept": ["before long"],
+          "why": "before long = 不久之后（常配将来时）；long before = 很久之前（常配过去完成时）。",
+          "slug": "before-long-vs-long-before"
+        }
+      ]
+    },
+    "09-conjunctions": {
+      "trap": [
+        {
+          "id": "bank-09-trap-1",
+          "prompt": "判断正误：Because I had a headache, so I went to bed very early.",
+          "options": [
+            "❌ Because 与 so 不能在同一复句中连用，须删去其一",
+            "✅ 此句完全正确，无语法错误",
+            "❌ so 应改为 for",
+            "❌ went 应改为 go"
+          ],
+          "answer": "❌ Because 与 so 不能在同一复句中连用，须删去其一",
+          "why": "英语一个复句只用 1 个逻辑连词，严禁中式“因为……所以……”或“虽然……但是……”叠加。",
+          "slug": "易混连词与主谓一致避坑"
+        },
+        {
+          "id": "bank-09-trap-2",
+          "prompt": "判断正误：For he is a doctor, I will follow his advice.",
+          "options": [
+            "❌ 并列连词 for 表补充原因只能放句中，绝不能放句首（句首表原因须用 Because）",
+            "✅ 此句完全正确，无语法错误",
+            "❌ advice 应改为 advices",
+            "❌ will follow 应改为 follow"
+          ],
+          "answer": "❌ 并列连词 for 表补充原因只能放句中，绝不能放句首（句首表原因须用 Because）",
+          "why": "for 只能在后半句补充推断理由，绝不可置于句首，也不可直接回答 Why 提问。",
+          "slug": "因果关系"
+        },
+        {
+          "id": "bank-09-trap-3",
+          "prompt": "判断正误：Some people like coffee, whereas others like tea.",
+          "options": [
+            "✅ 此句完全正确，无语法错误",
+            "❌ whereas 只能连接名词，不能连接句子",
+            "❌ whereas 必须改为 so",
+            "❌ others 应改为 another"
+          ],
+          "answer": "✅ 此句完全正确，无语法错误",
+          "why": "while / whereas 专用于两方鲜明对照（“而 / 反之”），连接两个平行分句。",
+          "slug": "转折关系"
+        },
+        {
+          "id": "bank-09-trap-4",
+          "prompt": "判断正误：Neither you nor he are right.",
+          "options": [
+            "❌ 谓语 are 错误，neither ... nor ... 遵守就近原则，应随 he 用 is",
+            "✅ 此句完全正确，无语法错误",
+            "❌ nor 应改为 or",
+            "❌ he 应改为 him"
+          ],
+          "answer": "❌ 谓语 are 错误，neither ... nor ... 遵守就近原则，应随 he 用 is",
+          "why": "就近三兄弟：either...or、neither...nor、not only...but also 谓语与最近主语一致。",
+          "slug": "易混连词与主谓一致避坑"
+        }
+      ],
+      "typing": [
+        {
+          "id": "bank-09-type-1",
+          "prompt": "填入表正式对比（“然而，反之”）的连词：Some people like coffee, ____ others like tea.",
+          "answer": "whereas",
+          "accept": ["whereas", "while"],
+          "why": "whereas（然而，反之）和 while（而）专门表达两方鲜明对比。",
+          "slug": "转折关系"
+        },
+        {
+          "id": "bank-09-type-2",
+          "prompt": "填入选择连词短语（“而不是”，两词）：I will do it by myself ____ ask him to do it.",
+          "answer": "rather than",
+          "accept": ["rather than"],
+          "why": "rather than 表示“而不是”，连接平行动词原形或主语（连接主语时用就远原则）。",
+          "slug": "选择关系"
+        },
+        {
+          "id": "bank-09-type-3",
+          "prompt": "补全“既不……也不……”搭配：neither ... ____ ...",
+          "answer": "nor",
+          "accept": ["nor"],
+          "why": "neither ... nor ... 为固定并列搭配，谓语遵守就近原则。",
+          "slug": "并列关系"
+        },
+        {
+          "id": "bank-09-type-4",
+          "prompt": "填入句中补充说明原因的并列连词（3 个字母）：I will follow his advice, ____ he is a doctor.",
+          "answer": "for",
+          "accept": ["for"],
+          "why": "并列连词 for 放句中补充原因，绝不放句首。",
+          "slug": "因果关系"
+        }
+      ]
+    },
+    "10-tenses-voice": {
+      "trap": [
+        {
+          "id": "bank-10-trap-1",
+          "prompt": "判断正误：We will hold a sports meeting next Monday if it won't rain.",
+          "options": [
+            "❌ won't rain 错误，条件从句须“主将从现”，应改为 doesn't rain",
+            "✅ 此句完全正确，无语法错误",
+            "❌ will hold 应改为 hold",
+            "❌ if 应改为 unless"
+          ],
+          "answer": "❌ won't rain 错误，条件从句须“主将从现”，应改为 doesn't rain",
+          "why": "时间/条件状语从句（if/unless/when/as soon as）遵守“主将从现”，从句用一般现在时表将来。",
+          "slug": "一般将来时与四大必考规则"
+        },
+        {
+          "id": "bank-10-trap-2",
+          "prompt": "判断正误：By the time you will arrive in Beijing, he will have left.",
+          "options": [
+            "❌ will arrive 错误，by the time 引导时间从句用一般现在时 arrive（主将完从现）",
+            "✅ 此句完全正确，无语法错误",
+            "❌ will have left 应改为 had left",
+            "❌ arrive in 应改为 arrive at"
+          ],
+          "answer": "❌ will arrive 错误，by the time 引导时间从句用一般现在时 arrive（主将完从现）",
+          "why": "by the time + 一般现在时 → 主句用将来完成时（will have done），从句绝不用 will。",
+          "slug": "将来完成时"
+        },
+        {
+          "id": "bank-10-trap-3",
+          "prompt": "判断正误：They had no sooner reached the office when it began to rain.",
+          "options": [
+            "❌ when 错误，no sooner 含比较级，固定搭 than（hardly/scarcely 才搭 when）",
+            "✅ 此句完全正确，无语法错误",
+            "❌ had reached 应改为 reached",
+            "❌ began 应改为 had begun"
+          ],
+          "answer": "❌ when 错误，no sooner 含比较级，固定搭 than（hardly/scarcely 才搭 when）",
+          "why": "口诀：sooner 比较必有 than，几乎不（hardly/scarcely）就用 when！且前过完、后一过。",
+          "slug": "过去完成时与四大常考句型"
+        },
+        {
+          "id": "bank-10-trap-4",
+          "prompt": "判断正误：This is the first time that I have visited the Great Wall.",
+          "options": [
+            "✅ 此句完全正确，无语法错误",
+            "❌ have visited 应改为 visited",
+            "❌ have visited 应改为 had visited",
+            "❌ first 前不能加 the"
+          ],
+          "answer": "✅ 此句完全正确，无语法错误",
+          "why": "This is the + 序数词 + time + that + 现在完成时（若是 This was ... 才接过去完成时）。",
+          "slug": "现在完成时与现在完成进行时"
+        }
+      ],
+      "typing": [
+        {
+          "id": "bank-10-type-1",
+          "prompt": "盲打现在进行时的被动语态核心（主语为单数 it）：It ____ being built now.（填 1 个词）",
+          "answer": "is",
+          "accept": ["is"],
+          "why": "现在进行时被动 = am/is/are + being + done；主语 it 对应 is。",
+          "slug": "八大时态主被动拆解对照表"
+        },
+        {
+          "id": "bank-10-type-2",
+          "prompt": "盲打过去完成时被动语态结构（3 个词，用空格分隔）：____ ____ done",
+          "answer": "had been",
+          "accept": ["had been", "had been done"],
+          "why": "被动铁律 be 变 done 不变：过去完成时 be 变为 had been，后挂 done。",
+          "slug": "八大时态主被动拆解对照表"
+        },
+        {
+          "id": "bank-10-type-3",
+          "prompt": "“刚……就……”固定搭配填空：They had no sooner reached the office ____ it began to rain.",
+          "answer": "than",
+          "accept": ["than"],
+          "why": "sooner 比较必有 than；hardly / scarcely 才配 when。",
+          "slug": "过去完成时与四大常考句型"
+        },
+        {
+          "id": "bank-10-type-4",
+          "prompt": "既定时刻表用一般现在时填空（begin 的正确形式）：The movie ____ at 7:00.",
+          "answer": "begins",
+          "accept": ["begins"],
+          "why": "“来来去去，开始停停”表既定时刻表用一般现在时，主语 the movie 为三单须加 -s。",
+          "slug": "一般现在时"
+        }
+      ]
+    }
+  }
+}

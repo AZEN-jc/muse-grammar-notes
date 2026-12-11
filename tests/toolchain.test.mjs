@@ -582,3 +582,90 @@ test('Topics 07-10 and 06 imperatives compile cleanly with tense-voice master ma
     assert.ok(corpus.includes(kw.toLowerCase()), `Expected "${kw}" in dist/search-index.json`);
   }
 });
+
+test('AA Grammar Gauntlet compiles all 11 stages with zero dead anchors, local audio playback, and memory UX hooks', async () => {
+  const { loadGauntletBank, buildGauntletBundle } = await import('../src/quiz-extractor.mjs');
+  const res = buildAll(ROOT_DIR);
+
+  // 1. Local audio assets copied into dist/assets/audio and rendered as inline buttons
+  assert.ok(res.audioAssetCount >= 60, `Expected >= 60 copied audio assets, got ${res.audioAssetCount}`);
+  assert.ok(fs.existsSync(path.join(res.distDir, 'assets', 'audio', 'phonetics', 'he.mp3')));
+
+  const phoneticsHtml = fs.readFileSync(path.join(res.distDir, '00-phonetics.html'), 'utf8');
+  assert.match(phoneticsHtml, /class="audio-play-btn" data-audio="assets\/audio\/phonetics\/he\.mp3"/);
+  assert.doesNotMatch(phoneticsHtml, /raw\.githubusercontent\.com\/.*assets\/audio\/.*\.mp3/);
+
+  // 2. dist/gauntlet.html emitted cleanly with zero unresolved placeholders and valid GAUNTLET_DATA payload
+  const gauntletHtmlPath = path.join(res.distDir, 'gauntlet.html');
+  assert.ok(fs.existsSync(gauntletHtmlPath), 'Missing dist/gauntlet.html');
+  const gauntletHtml = fs.readFileSync(gauntletHtmlPath, 'utf8');
+  assert.doesNotMatch(gauntletHtml, /\{\{[A-Z_]+\}\}/, 'Unresolved placeholder in dist/gauntlet.html');
+  for (const id of ['lobbyView', 'arenaView', 'revengeView', 'verdictView', 'stageGrid', 'timerFill', 'heartsEl', 'verdictStamp']) {
+    assert.ok(gauntletHtml.includes(`id="${id}"`), `Missing #${id} in dist/gauntlet.html`);
+  }
+
+  const dataMatch = gauntletHtml.match(/const GAUNTLET_DATA = (\{.*\});/);
+  assert.ok(dataMatch, 'Missing inline GAUNTLET_DATA in dist/gauntlet.html');
+  const bundle = JSON.parse(dataMatch[1]);
+  assert.equal(bundle.stages.length, 11);
+
+  // 3. Every stage has abundant MCQ/Trap/Typing questions, 4 distinct options, and valid slugs & audio paths
+  const chapterHtmlCache = new Map();
+  for (const stage of bundle.stages) {
+    assert.ok(stage.mcq.length >= 10, `${stage.id} has too few MCQ items (${stage.mcq.length})`);
+    assert.ok(stage.trap.length >= 4, `${stage.id} has too few Trap items (${stage.trap.length})`);
+    assert.ok(stage.typing.length >= 4, `${stage.id} has too few Typing items (${stage.typing.length})`);
+
+    const chHtml = fs.readFileSync(path.join(res.distDir, `${stage.id}.html`), 'utf8');
+    chapterHtmlCache.set(stage.id, chHtml);
+
+    for (const q of [...stage.mcq, ...stage.trap]) {
+      assert.equal(q.options.length, 4, `Expected 4 options for ${q.id}`);
+      assert.equal(new Set(q.options).size, 4, `Duplicate options in ${q.id}`);
+      assert.ok(q.options.includes(q.answer), `Answer missing from options in ${q.id}`);
+      if (q.slug) {
+        assert.ok(chHtml.includes(`id="${q.slug}"`), `Dead slug #${q.slug} in ${stage.id} (${q.id})`);
+      }
+      if (q.audio) {
+        assert.ok(fs.existsSync(path.join(res.distDir, q.audio)), `Missing audio file ${q.audio} (${q.id})`);
+      }
+    }
+    for (const q of stage.typing) {
+      assert.ok(q.answer && q.answer.length >= 1, `Empty typing answer in ${q.id}`);
+      if (q.slug) {
+        assert.ok(chHtml.includes(`id="${q.slug}"`), `Dead slug #${q.slug} in ${stage.id} (${q.id})`);
+      }
+      if (q.audio) {
+        assert.ok(fs.existsSync(path.join(res.distDir, q.audio)), `Missing audio file ${q.audio} (${q.id})`);
+      }
+    }
+  }
+
+  // 4. Verify index.html & chapter.html memory UX hooks
+  const indexHtml = fs.readFileSync(path.join(res.distDir, 'index.html'), 'utf8');
+  assert.doesNotMatch(indexHtml, /\{\{[A-Z_]+\}\}/);
+  for (const id of ['dailyLoopCard', 'gauntletRoadmap', 'gauntletTrack', 'syncModal', 'openSyncModal', 'openGauntletHome']) {
+    assert.ok(indexHtml.includes(`id="${id}"`), `Missing #${id} in dist/index.html`);
+  }
+
+  const tenseHtml = chapterHtmlCache.get('10-tenses-voice');
+  assert.doesNotMatch(tenseHtml, /\{\{[A-Z_]+\}\}/);
+  for (const id of ['focusModeBtn', 'focusBar', 'sectionDrillBox', 'chapterGauntletBtn', 'audioSpeedBtn']) {
+    assert.ok(tenseHtml.includes(`id="${id}"`), `Missing #${id} in dist/10-tenses-voice.html`);
+  }
+  assert.match(tenseHtml, /sticky-first-col/);
+  assert.match(tenseHtml, /col-toggleable/);
+
+  // 5. Verify loadGauntletBank + buildGauntletBundle fallback works even for a brand-new topic with no bank entry
+  const bank = loadGauntletBank(ROOT_DIR);
+  assert.equal(Object.keys(bank.topics).length, 11);
+  const sampleRaw = fs.readFileSync(path.join(ROOT_DIR, 'notes', '10-tenses-voice.md'), 'utf8');
+  const fallbackBundle = buildGauntletBundle(
+    [{ id: '11-future-topic', title: '测试新专题', order: 11, built: true }],
+    new Map([['11-future-topic', sampleRaw]]),
+    { topics: {} }
+  );
+  assert.ok(fallbackBundle.stages[0].mcq.length >= 10);
+  assert.ok(fallbackBundle.stages[0].trap.length >= 3, 'Expected auto-synthesized trap fallback for new topic');
+  assert.ok(fallbackBundle.stages[0].typing.length >= 4);
+});

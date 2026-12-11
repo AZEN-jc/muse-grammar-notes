@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>语法魔鬼闯关考场 · Muse Grammar Notes</title>
+  <style>
+    :root {
+      --paper: #f7f6f2;
+      --paper-card: #ffffff;
+      --paper-soft: #efede6;
+      --ink: #111110;
+      --ink-muted: #55534e;
+      --ink-faint: #8a867e;
+      --rule: #dcd9d0;
+      --rule-strong: #1c1b19;
+      --crimson: #b91c1c;
+      --crimson-bg: #fef2f2;
+      --emerald: #15803d;
+      --emerald-bg: #f0fdf4;
+      --gold: #a16207;
+      --gold-bg: #fefce8;
+      --radius: 10px;
+      --mono: "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --paper: #121211;
+      --paper-card: #1a1a18;
+      --paper-soft: #232320;
+      --ink: #f2f1ec;
+      --ink-muted: #a6a49d;
+      --ink-faint: #75726b;
+      --rule: #2e2e2a;
+      --rule-strong: #eae8e1;
+      --crimson: #f87171;
+      --crimson-bg: rgba(185, 28, 28, 0.16);
+      --emerald: #4ade80;
+      --emerald-bg: rgba(21, 128, 61, 0.16);
+      --gold: #facc15;
+      --gold-bg: rgba(161, 98, 7, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button { font-family: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top editorial bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-link {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 6px 10px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: var(--paper-card);
+      white-space: nowrap;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .brand-link:hover { border-color: var(--rule-strong); transform: translateY(-1px); }
+    .topbar-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-family: var(--mono);
+      background: var(--paper-card);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      transition: border-color 0.15s ease;
+    }
+    .icon-btn:hover { border-color: var(--rule-strong); }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Lobby header */
+    .hero {
+      border: 1px solid var(--rule);
+      background: var(--paper-card);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .hero-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: -0.02em; }
+    .hero p { margin: 0; font-size: 13.5px; color: var(--ink-muted); line-height: 1.6; max-width: 560px; }
+    .hero-rules {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .rule-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: var(--paper-soft);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+    }
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      min-width: 210px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--paper);
+      border: 1px solid var(--ink);
+      border-radius: 8px;
+      box-shadow: 0 3px 0 color-mix(in srgb, var(--ink) 35%, transparent);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-primary:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 transparent; }
+    .btn-primary:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--paper-card);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--rule-strong); background: var(--paper-soft); }
+    .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Mixed boss exam bar */
+    .mixed-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      border-radius: var(--radius);
+      border: 1px dashed var(--rule-strong);
+      background: var(--paper-soft);
+    }
+    .mixed-bar h3 { margin: 0 0 4px; font-size: 15px; }
+    .mixed-bar p { margin: 0; font-size: 12.5px; color: var(--ink-muted); }
+
+    /* Stage Grid */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+      gap: 14px;
+    }
+    .stage-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--rule);
+      background: var(--paper-card);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+      overflow: hidden;
+    }
+    .stage-card.state-active {
+      border: 1.5px solid var(--rule-strong);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+    .stage-card.state-locked {
+      opacity: 0.72;
+      background: var(--paper-soft);
+    }
+    .stage-card.state-rusty {
+      border-color: var(--gold);
+    }
+    .stage-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stage-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-faint);
+      letter-spacing: 0.08em;
+    }
+    .stage-name {
+      margin: 4px 0 4px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .stage-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .stage-stamp {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 7px;
+      border-radius: 4px;
+      border: 1.5px solid currentColor;
+      transform: rotate(-4deg);
+      white-space: nowrap;
+      user-select: none;
+    }
+    .stamp-s { color: var(--gold); background: var(--gold-bg); }
+    .stamp-pass { color: var(--emerald); background: var(--emerald-bg); }
+    .stamp-rusty { color: var(--crimson); background: var(--crimson-bg); border-style: dashed; }
+    .stamp-next { color: var(--ink); background: var(--paper-soft); transform: none; }
+    .stamp-lock { color: var(--ink-faint); border-color: var(--rule); transform: none; }
+
+    .stage-foot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+    }
+    .stage-foot .btn-primary,
+    .stage-foot .btn-secondary {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    /* Arena Screen */
+    .hidden { display: none !important; }
+    .arena-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .arena-hud {
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .timer-track {
+      height: 5px;
+      background: var(--paper-soft);
+      width: 100%;
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--ink);
+      transition: width 0.1s linear, background-color 0.2s ease;
+    }
+    .timer-fill.danger { background: var(--crimson); }
+    .hud-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+    }
+    .phase-badge {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 5px;
+      background: var(--paper-soft);
+      border: 1px solid var(--rule);
+    }
+    .phase-badge.revenge {
+      color: var(--crimson);
+      background: var(--crimson-bg);
+      border-color: var(--crimson);
+    }
+    .hud-mid {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .combo-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+      font-size: 11px;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .combo-pill.show { opacity: 1; transform: scale(1); }
+    .hearts {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .heart { color: var(--crimson); transition: transform 0.2s ease, opacity 0.25s ease; }
+    .heart.lost { opacity: 0.2; color: var(--ink-faint); transform: scale(0.82); }
+    .timer-num {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+      min-width: 34px;
+      text-align: right;
+    }
+    .timer-num.danger { color: var(--crimson); }
+
+    /* Question Card */
+    .q-card {
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+    }
+    .q-card.shake { animation: cardShake 0.36s ease; }
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      45% { transform: translateX(6px); }
+      70% { transform: translateX(-4px); }
+    }
+    .q-meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-faint);
+    }
+    .q-prompt {
+      font-size: 18px;
+      line-height: 1.65;
+      font-weight: 700;
+      margin: 0 0 18px;
+      word-break: break-word;
+    }
+    .q-blank {
+      display: inline-block;
+      min-width: 68px;
+      padding: 0 8px;
+      margin: 0 2px;
+      border-bottom: 2.5px solid var(--ink);
+      text-align: center;
+      font-family: var(--mono);
+      color: var(--crimson);
+    }
+
+    .audio-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .arena-audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--paper-soft);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .arena-audio-btn.playing { background: var(--ink); color: var(--paper); }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 8px;
+      border: 1.5px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 14.5px;
+      line-height: 1.5;
+      box-shadow: 0 2px 0 var(--rule);
+      transition: transform 0.1s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--rule-strong);
+      background: var(--paper-card);
+      transform: translateY(-1px);
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-key {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      border: 1px solid var(--rule);
+      background: var(--paper-card);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+    .opt-btn.is-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      box-shadow: none;
+    }
+    .opt-btn.is-correct .opt-key {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+    .opt-btn.is-wrong {
+      border-color: var(--crimson);
+      background: var(--crimson-bg);
+      box-shadow: none;
+    }
+    .opt-btn.is-wrong .opt-key {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #fff;
+    }
+
+    /* Blind typing box */
+    .typing-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .typing-row {
+      display: flex;
+      gap: 10px;
+    }
+    .typing-input {
+      flex: 1;
+      padding: 13px 15px;
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 2px solid var(--rule-strong);
+      background: var(--paper);
+      color: var(--ink);
+      outline: none;
+    }
+    .typing-input:focus {
+      background: var(--paper-card);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 14%, transparent);
+    }
+    .typing-hint-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .hint-btn {
+      background: transparent;
+      border: 1px dashed var(--rule-strong);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .hint-btn:hover { color: var(--ink); background: var(--paper-soft); }
+
+    /* Feedback / Memory Diagnosis Drawer */
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 8px;
+      border: 1.5px solid var(--rule);
+      background: var(--paper-soft);
+    }
+    .feedback-box.ok { border-color: var(--emerald); background: var(--emerald-bg); }
+    .feedback-box.bad { border-color: var(--crimson); background: var(--crimson-bg); }
+    .fb-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .fb-diff {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--paper-card) 82%, transparent);
+      border: 1px solid var(--rule);
+    }
+    .fb-diff .bad-ans { color: var(--crimson); text-decoration: line-through; }
+    .fb-diff .good-ans { color: var(--emerald); font-weight: 800; }
+    .fb-why {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+    .fb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .source-link {
+      font-size: 12.5px;
+      font-family: var(--mono);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      color: var(--ink-muted);
+    }
+    .source-link:hover { color: var(--ink); }
+
+    /* Revenge intermission card */
+    .intermission-card {
+      background: var(--paper-card);
+      border: 2px solid var(--crimson);
+      border-radius: var(--radius);
+      padding: 32px 26px;
+      text-align: center;
+    }
+    .intermission-card h2 { margin: 0 0 10px; font-size: 22px; color: var(--crimson); }
+    .intermission-card p { margin: 0 auto 20px; max-width: 480px; color: var(--ink-muted); line-height: 1.65; font-size: 14px; }
+
+    /* Verdict Sheet */
+    .verdict-card {
+      background: var(--paper-card);
+      border: 1.5px solid var(--rule-strong);
+      border-radius: var(--radius);
+      padding: 30px 26px;
+    }
+    .verdict-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 20px;
+    }
+    .verdict-stamp {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      padding: 10px 16px;
+      border: 3px solid currentColor;
+      border-radius: 8px;
+      transform: rotate(-5deg);
+      animation: stampSlam 0.35s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    @keyframes stampSlam {
+      0% { transform: scale(2.1) rotate(-14deg); opacity: 0; }
+      100% { transform: scale(1) rotate(-5deg); opacity: 1; }
+    }
+    .verdict-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .stat-box {
+      padding: 12px 14px;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      background: var(--paper-soft);
+    }
+    .stat-label { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); }
+    .stat-val { font-family: var(--mono); font-size: 20px; font-weight: 800; margin-top: 4px; }
+
+    .diag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 22px;
+    }
+    .diag-item {
+      padding: 12px 14px;
+      border: 1px solid var(--rule);
+      border-left: 3.5px solid var(--crimson);
+      border-radius: 6px;
+      background: var(--paper);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .verdict-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 10px 14px; }
+      .container { padding: 18px 14px 48px; }
+      .q-card { padding: 20px 16px; }
+      .q-prompt { font-size: 16px; }
+      .typing-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand-link" href="index.html">← 语法首页</a>
+      <span class="topbar-title" id="topbarTitle">语法魔鬼闯关考场 · AA 模式</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="lobbyBtn" title="查看全部 11 关地图">🗺️ 关卡图</button>
+      <button type="button" class="icon-btn" id="soundToggle" title="切换机械音效">🔊 音效开</button>
+      <button type="button" class="icon-btn" id="themeToggle" title="切换浅色/深色主题">◐ 主题</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: 11-STAGE LINEAR MAP LOBBY -->
+    <section id="lobbyView">
+      <div class="hero">
+        <div>
+          <div class="hero-kicker">GRAMMAR GAUNTLET · AA EXAM DEVIL MODE</div>
+          <h1>11 关严苛过关考核 · 以考促背</h1>
+          <p>按顺序从 Stage 00 音标逐关打通至 Stage 10 时态与被动语态。每关必须通过<strong>限时闪击 → 错句排雷 → 零提示盲打</strong>三重试炼，答错当场弹底层逻辑并触发关底复仇清算，自动入艾宾浩斯错题本。</p>
+          <div class="hero-rules">
+            <span class="rule-pill">♥ 3 颗心容错（扣光出局）</span>
+            <span class="rule-pill">⏱ 15s / 20s / 25s 倒计时</span>
+            <span class="rule-pill">⚔️ 关底错题复仇清算</span>
+            <span class="rule-pill">⏳ 7 天印章褪色强制保级</span>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <button type="button" class="btn-primary" id="heroStartBtn">⚔️ 挑战当前进度关卡</button>
+          <a class="btn-secondary" href="index.html">📖 回首页查看笔记与错题本</a>
+        </div>
+      </div>
+
+      <div class="mixed-bar" id="mixedBar">
+        <div>
+          <h3>🔥 跨专题专升本混考 Boss 战（15 题大乱斗）</h3>
+          <p id="mixedDesc">累计通关 3 个专题后解锁，打破单章温室效应，随机混合已通关专题真题考点。</p>
+        </div>
+        <button type="button" class="btn-primary" id="startMixedBtn" disabled>🔒 需通关 3 关解锁</button>
+      </div>
+
+      <div class="stage-grid" id="stageGrid"></div>
+    </section>
+
+    <!-- VIEW 2: ACTIVE EXAM ARENA -->
+    <section id="arenaView" class="arena-wrap hidden">
+      <div class="arena-hud">
+        <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+        <div class="hud-row">
+          <span class="phase-badge" id="phaseBadge">ROUND 1/3 · 限时闪击</span>
+          <div class="hud-mid">
+            <span id="qCounter">1 / 10</span>
+            <span class="combo-pill" id="comboPill">COMBO ×2</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="hearts" id="heartsEl" aria-label="剩余命数"></span>
+            <span class="timer-num" id="timerNum">15s</span>
+          </div>
+        </div>
+      </div>
+
+      <article class="q-card" id="questionCard">
+        <div class="q-meta-line">
+          <span id="qTopicTag">Stage 00 · 音标</span>
+          <span id="qKeyHint">快捷键 1–4 选答 · Enter 下一题</span>
+        </div>
+
+        <div class="audio-row hidden" id="arenaAudioRow">
+          <button type="button" class="arena-audio-btn" id="arenaAudioBtn">🔊 播放读音 (R)</button>
+          <button type="button" class="btn-secondary" id="arenaSlowBtn" style="padding:7px 10px; font-size:12px;">🐢 0.8x 慢速</button>
+        </div>
+
+        <h2 class="q-prompt" id="qPrompt"></h2>
+
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="typing-wrap hidden" id="typingWrap">
+          <div class="typing-row">
+            <input type="text" id="typingInput" class="typing-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="请输入准确的英文单词或结构（区分拼写，不区分大小写）…" />
+            <button type="button" class="btn-primary" id="typingSubmitBtn">提交答案</button>
+          </div>
+          <div class="typing-hint-row">
+            <span id="typingHintText">零提示盲打：答对保 S 级印章资格</span>
+            <button type="button" class="hint-btn" id="typingHintBtn">💡 首字母提示（放弃 S 级）</button>
+          </div>
+        </div>
+
+        <div class="feedback-box hidden" id="feedbackBox">
+          <div class="fb-title">
+            <span id="fbHeadline"></span>
+            <span id="fbSubtag" style="font-family:var(--mono); font-size:11.5px;"></span>
+          </div>
+          <div class="fb-diff hidden" id="fbDiff"></div>
+          <p class="fb-why" id="fbWhy"></p>
+          <div class="fb-actions">
+            <a class="source-link" id="fbSourceLink" href="index.html" target="_blank" rel="noopener">📖 打开原文小节查原理 ↗</a>
+            <button type="button" class="btn-primary" id="nextBtn">下一题 → [Enter]</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 3: REVENGE INTERMISSION -->
+    <section id="revengeView" class="arena-wrap hidden">
+      <div class="intermission-card">
+        <h2>⚔️ 关底错题复仇清算</h2>
+        <p id="revengeMsg"></p>
+        <button type="button" class="btn-primary" id="startRevengeBtn">🔥 立刻开始复仇补考</button>
+      </div>
+    </section>
+
+    <!-- VIEW 4: VERDICT & DIAGNOSTICS -->
+    <section id="verdictView" class="arena-wrap hidden">
+      <div class="verdict-card">
+        <div class="verdict-top">
+          <div>
+            <div class="hero-kicker" id="verdictKicker">EXAM RESULT</div>
+            <h2 id="verdictTitle" style="margin:0 0 6px; font-size:22px;"></h2>
+            <p id="verdictSubtitle" style="margin:0; font-size:13.5px; color:var(--ink-muted);"></p>
+          </div>
+          <div class="verdict-stamp" id="verdictStamp">CLEARED</div>
+        </div>
+
+        <div class="verdict-stats" id="verdictStats"></div>
+
+        <div id="verdictDiagWrap" class="hidden">
+          <h3 style="margin:0 0 8px; font-size:14.5px;">🩺 本场错因诊断清单（已同步至 1/3/7 天艾宾浩斯错题本）</h3>
+          <div class="diag-list" id="verdictDiagList"></div>
+        </div>
+
+        <div class="verdict-actions" id="verdictActions"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const GAUNTLET_DATA = {{GAUNTLET_DATA_JSON}};
+    const TOPICS = {{TOPICS_JSON}};
+    const STAGES = (GAUNTLET_DATA && GAUNTLET_DATA.stages) || [];
+    const RUSTY_DAYS = 7;
+    const STAGE_INTERVAL_DAYS = [0, 1, 3, 7];
+
+    // Theme & Sound state
+    const root = document.documentElement;
+    root.dataset.theme = localStorage.getItem('muse-grammar-theme') || 'light';
+    let soundOn = localStorage.getItem('muse-grammar-sound') !== 'off';
+
+    const soundBtn = document.getElementById('soundToggle');
+    const themeBtn = document.getElementById('themeToggle');
+    function updateSoundBtn() {
+      soundBtn.textContent = soundOn ? '🔊 音效开' : '🔇 静音';
+    }
+    updateSoundBtn();
+    soundBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      localStorage.setItem('muse-grammar-sound', soundOn ? 'on' : 'off');
+      updateSoundBtn();
+      if (soundOn) playSfx('click');
+    });
+    themeBtn.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      localStorage.setItem('muse-grammar-theme', next);
+    });
+
+    // Pure Web Audio tactile SFX (zero external assets)
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function playSfx(kind) {
+      if (!soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const tone = (freq, dur, type = 'triangle', vol = 0.08, delay = 0) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now + delay);
+        gain.gain.setValueAtTime(vol, now + delay);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + delay);
+        osc.stop(now + delay + dur);
+      };
+      if (kind === 'correct') {
+        tone(660, 0.09, 'triangle', 0.09, 0);
+        tone(880, 0.13, 'triangle', 0.09, 0.06);
+      } else if (kind === 'wrong') {
+        tone(210, 0.14, 'sawtooth', 0.07, 0);
+        tone(155, 0.2, 'sawtooth', 0.07, 0.1);
+      } else if (kind === 'stamp') {
+        tone(140, 0.14, 'sine', 0.16, 0);
+        tone(523, 0.12, 'triangle', 0.08, 0.09);
+        tone(784, 0.22, 'triangle', 0.1, 0.16);
+      } else if (kind === 'fail') {
+        tone(240, 0.15, 'triangle', 0.08, 0);
+        tone(190, 0.16, 'triangle', 0.08, 0.12);
+        tone(135, 0.26, 'sawtooth', 0.07, 0.25);
+      } else {
+        tone(520, 0.04, 'sine', 0.05, 0);
+      }
+    }
+
+    // Inline MP3 player for Stage 00 listening items
+    let activeMp3 = null;
+    function playPromptAudio(src, rate = 1) {
+      if (!src) return;
+      if (activeMp3) { activeMp3.pause(); activeMp3 = null; }
+      const el = new Audio(src);
+      el.playbackRate = rate;
+      activeMp3 = el;
+      const btn = document.getElementById('arenaAudioBtn');
+      btn.classList.add('playing');
+      el.onended = () => btn.classList.remove('playing');
+      el.onerror = () => btn.classList.remove('playing');
+      el.play().catch(() => btn.classList.remove('playing'));
+    }
+
+    // Date & persistence helpers
+    function todayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function addDays(dateStr, days) {
+      const d = new Date(`${dateStr}T00:00:00`);
+      d.setDate(d.getDate() + days);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function daysBetween(olderStr, newerStr) {
+      if (!olderStr) return 999;
+      const a = new Date(`${olderStr}T00:00:00`);
+      const b = new Date(`${newerStr}T00:00:00`);
+      return Math.floor((b - a) / 86400000);
+    }
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+    function saveJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    function loadProgress() { return loadJson('muse-grammar-gauntlet', {}); }
+    function saveProgress(p) { saveJson('muse-grammar-gauntlet', p); }
+
+    function isStageRusty(rec) {
+      if (!rec || rec.status !== 'cleared') return false;
+      return daysBetween(rec.lastPassedAt || rec.clearedAt, todayStr()) >= RUSTY_DAYS;
+    }
+
+    function getUnlockedIndex(progress) {
+      let highestCleared = -1;
+      for (let i = 0; i < STAGES.length; i += 1) {
+        const rec = progress[STAGES[i].id];
+        if (rec && rec.status === 'cleared') highestCleared = i;
+        else break;
+      }
+      return Math.min(highestCleared + 1, STAGES.length - 1);
+    }
+
+    function recordMistakeInSpacedRep(q, userAnswer) {
+      const mistakes = loadJson('muse-grammar-mistakes', {});
+      const today = todayStr();
+      const cardId = `gauntlet::${q.id}`;
+      const existing = mistakes[cardId] || { wrongCount: 0 };
+      const blankParts = [];
+      const pieces = String(q.prompt || '').split('____');
+      if (pieces.length > 1) {
+        pieces.forEach((seg, idx) => {
+          if (seg) blankParts.push({ text: seg, isCloze: false });
+          if (idx < pieces.length - 1) blankParts.push({ text: q.answer, isCloze: true });
+        });
+      } else {
+        blankParts.push({ text: `${q.prompt} → `, isCloze: false });
+        blankParts.push({ text: q.answer, isCloze: true });
+      }
+      mistakes[cardId] = {
+        cardId,
+        topicId: q.topicId,
+        topicTitle: q.topicTitle,
+        heading: q.type === 'trap' ? '错句排雷' : q.type === 'typing' ? '盲打守关' : '限时闪击',
+        slug: q.slug || '',
+        parts: blankParts,
+        wrongChoice: userAnswer || '（超时未答）',
+        correctAnswer: q.answer,
+        why: q.why || '',
+        stage: 0,
+        wrongCount: (existing.wrongCount || 0) + 1,
+        lastDate: today,
+        nextReviewDate: addDays(today, STAGE_INTERVAL_DAYS[0]),
+      };
+      saveJson('muse-grammar-mistakes', mistakes);
+    }
+
+    function markTopicReviewedToday(topicId) {
+      const reviews = loadJson('muse-grammar-reviews', {});
+      const today = todayStr();
+      const cur = reviews[topicId] || { count: 0, lastDate: '', dates: [] };
+      if (cur.lastDate !== today) {
+        cur.count = (cur.count || 0) + 1;
+        cur.lastDate = today;
+        const dates = Array.isArray(cur.dates) ? cur.dates.slice() : [];
+        if (!dates.includes(today)) dates.push(today);
+        cur.dates = dates.slice(-30);
+        reviews[topicId] = cur;
+        saveJson('muse-grammar-reviews', reviews);
+      }
+    }
+
+    function markDailyStageCleared() {
+      const today = todayStr();
+      const daily = loadJson('muse-grammar-daily', { date: today });
+      if (daily.date !== today) {
+        saveJson('muse-grammar-daily', { date: today, stageCleared: true });
+      } else {
+        daily.stageCleared = true;
+        saveJson('muse-grammar-daily', daily);
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function shuffle(arr) {
+      const out = arr.slice();
+      for (let i = out.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[’‘`]/g, "'")
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    // View router
+    const views = {
+      lobby: document.getElementById('lobbyView'),
+      arena: document.getElementById('arenaView'),
+      revenge: document.getElementById('revengeView'),
+      verdict: document.getElementById('verdictView'),
+    };
+    function showView(name) {
+      Object.entries(views).forEach(([k, el]) => el.classList.toggle('hidden', k !== name));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Render 11-Stage Linear Map Lobby
+    function renderLobby() {
+      stopTimer();
+      const progress = loadProgress();
+      const unlockedIdx = getUnlockedIndex(progress);
+      let clearedCount = 0;
+      let rustyStage = null;
+
+      STAGES.forEach((s) => {
+        const rec = progress[s.id];
+        if (rec && rec.status === 'cleared') {
+          clearedCount += 1;
+          if (!rustyStage && isStageRusty(rec)) rustyStage = s;
+        }
+      });
+
+      document.getElementById('topbarTitle').textContent = `语法魔鬼闯关考场 · 已通关 ${clearedCount}/${STAGES.length}`;
+
+      const heroBtn = document.getElementById('heroStartBtn');
+      const nextStage = rustyStage || STAGES[unlockedIdx];
+      if (rustyStage) {
+        heroBtn.textContent = `🛡️ 优先保级 Stage ${String(rustyStage.order).padStart(2, '0')} · ${rustyStage.title}`;
+        heroBtn.onclick = () => startRun({ mode: 'maintain', stageId: rustyStage.id });
+      } else if (nextStage) {
+        const allCleared = clearedCount === STAGES.length;
+        heroBtn.textContent = allCleared
+          ? '🔥 开启全库 15 题专升本大模拟'
+          : `⚔️ 攻克 Stage ${String(nextStage.order).padStart(2, '0')} · ${nextStage.title}`;
+        heroBtn.onclick = () =>
+          allCleared ? startRun({ mode: 'mixed' }) : startRun({ mode: 'stage', stageId: nextStage.id });
+      }
+
+      const mixedBtn = document.getElementById('startMixedBtn');
+      const mixedDesc = document.getElementById('mixedDesc');
+      if (clearedCount >= 3) {
+        mixedBtn.disabled = false;
+        mixedBtn.textContent = clearedCount === STAGES.length ? '⚔️ 终极全库 15 题模拟考' : `⚔️ 已通关 ${clearedCount} 章混考（15 题）`;
+        mixedDesc.textContent = `随机抽取已通关 ${clearedCount} 大专题的闪击、排雷与盲打题，3 颗心严苛计时模拟考场！`;
+        mixedBtn.onclick = () => startRun({ mode: 'mixed' });
+      } else {
+        mixedBtn.disabled = true;
+        mixedBtn.textContent = `🔒 还需通关 ${3 - clearedCount} 关解锁`;
+        mixedDesc.textContent = `已通关 ${clearedCount}/3 关。先线性打通前 3 关即可解锁跨专题混考大乱斗！`;
+      }
+
+      const grid = document.getElementById('stageGrid');
+      grid.innerHTML = STAGES.map((stage, idx) => {
+        const rec = progress[stage.id];
+        const cleared = Boolean(rec && rec.status === 'cleared');
+        const rusty = cleared && isStageRusty(rec);
+        const unlocked = idx <= unlockedIdx || cleared;
+        const isNext = !cleared && idx === unlockedIdx;
+
+        let cardCls = 'stage-card ';
+        let stampHtml = '';
+        let metaExtra = `题池 ${stage.counts.total} 题（闪击 ${stage.counts.mcq} · 排雷 ${stage.counts.trap} · 盲打 ${stage.counts.typing}）`;
+
+        if (rusty) {
+          cardCls += 'state-rusty';
+          stampHtml = '<span class="stage-stamp stamp-rusty">待保级</span>';
+          const overDays = daysBetween(rec.lastPassedAt || rec.clearedAt, todayStr());
+          metaExtra = `距上次通关已 ${overDays} 天 · 需 5 题保级擦亮印章`;
+        } else if (cleared) {
+          cardCls += 'state-cleared';
+          const rankCls = rec.rank === 'S' ? 'stamp-s' : 'stamp-pass';
+          const rankLabel = rec.rank === 'S' ? 'S-RANK' : rec.rank === 'A' ? 'A · CLEARED' : 'B · CLEARED';
+          stampHtml = `<span class="stage-stamp ${rankCls}">${rankLabel}</span>`;
+          metaExtra = `最高 ${rec.bestScore || 100}% · 上次通过 ${rec.lastPassedAt || rec.clearedAt}`;
+        } else if (isNext) {
+          cardCls += 'state-active';
+          stampHtml = '<span class="stage-stamp stamp-next">当前攻克</span>';
+        } else {
+          cardCls += 'state-locked';
+          stampHtml = '<span class="stage-stamp stamp-lock">🔒 未解锁</span>';
+          const prev = STAGES[idx - 1];
+          metaExtra = prev ? `先通关 Stage ${String(prev.order).padStart(2, '0')} ${prev.title} 解锁考核` : '未解锁';
+        }
+
+        const primaryAction = rusty
+          ? `<button type="button" class="btn-primary" data-launch="maintain" data-stage="${stage.id}">🛡️ 5 题保级</button>`
+          : cleared
+            ? `<button type="button" class="btn-secondary" data-launch="stage" data-stage="${stage.id}">🔄 重刷冲 S</button>`
+            : unlocked
+              ? `<button type="button" class="btn-primary" data-launch="stage" data-stage="${stage.id}">⚔️ 魔鬼考核</button>`
+              : `<button type="button" class="btn-secondary" disabled>🔒 尚未解锁</button>`;
+
+        return `
+          <article class="${cardCls}">
+            <div>
+              <div class="stage-head">
+                <div>
+                  <div class="stage-num">STAGE ${String(stage.order).padStart(2, '0')}</div>
+                  <div class="stage-name">${escapeHtml(stage.title)}</div>
+                </div>
+                ${stampHtml}
+              </div>
+              <div class="stage-meta">${escapeHtml(metaExtra)}</div>
+            </div>
+            <div class="stage-foot">
+              <a class="btn-secondary" href="${stage.id}.html">📖 看笔记</a>
+              ${primaryAction}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('button[data-launch]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          startRun({ mode: btn.dataset.launch, stageId: btn.dataset.stage });
+        });
+      });
+
+      showView('lobby');
+    }
+
+    // Build run deck (10 questions for standard stage: 4 MCQ + 3 Trap + 3 Typing; 5 for maintain; 15 for mixed)
+    function pickQuestions(pool, count) {
+      const curated = shuffle(pool.filter((q) => q.curated));
+      const auto = shuffle(pool.filter((q) => !q.curated));
+      return [...curated, ...auto].slice(0, count);
+    }
+
+    function buildDeck({ mode, stageId }) {
+      const progress = loadProgress();
+      if (mode === 'mixed') {
+        const clearedStages = STAGES.filter((s) => progress[s.id]?.status === 'cleared');
+        const activeStages = clearedStages.length >= 3 ? clearedStages : STAGES.slice(0, 3);
+        const allMcq = activeStages.flatMap((s) => s.mcq);
+        const allTrap = activeStages.flatMap((s) => s.trap);
+        const allType = activeStages.flatMap((s) => s.typing);
+        return [
+          ...pickQuestions(allMcq, 6).map((q) => ({ ...q, round: 1, limit: 15 })),
+          ...pickQuestions(allTrap, 5).map((q) => ({ ...q, round: 2, limit: 20 })),
+          ...pickQuestions(allType, 4).map((q) => ({ ...q, round: 3, limit: 25 })),
+        ];
+      }
+
+      const stage = STAGES.find((s) => s.id === stageId) || STAGES[0];
+      if (mode === 'maintain') {
+        return [
+          ...pickQuestions(stage.mcq, 2).map((q) => ({ ...q, round: 1, limit: 15 })),
+          ...pickQuestions(stage.trap, 2).map((q) => ({ ...q, round: 2, limit: 20 })),
+          ...pickQuestions(stage.typing, 1).map((q) => ({ ...q, round: 3, limit: 25 })),
+        ];
+      }
+
+      const mcqs = pickQuestions(stage.mcq, 4).map((q) => ({ ...q, round: 1, limit: 15 }));
+      const traps = pickQuestions(stage.trap, 3).map((q) => ({ ...q, round: 2, limit: 20 }));
+      const typings = pickQuestions(stage.typing, 3).map((q) => ({ ...q, round: 3, limit: 25 }));
+      return [...mcqs, ...traps, ...typings];
+    }
+
+    // Active run state
+    let run = null;
+    let timerId = null;
+    let timerLeftMs = 0;
+    let timerTotalMs = 15000;
+
+    function stopTimer() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+    }
+
+    function startTimer(limitSec) {
+      stopTimer();
+      timerTotalMs = limitSec * 1000;
+      timerLeftMs = timerTotalMs;
+      const fill = document.getElementById('timerFill');
+      const num = document.getElementById('timerNum');
+      fill.style.width = '100%';
+      fill.classList.remove('danger');
+      num.classList.remove('danger');
+      num.textContent = `${limitSec}s`;
+
+      const started = performance.now();
+      timerId = setInterval(() => {
+        const elapsed = performance.now() - started;
+        timerLeftMs = Math.max(0, timerTotalMs - elapsed);
+        const pct = (timerLeftMs / timerTotalMs) * 100;
+        const sec = Math.ceil(timerLeftMs / 1000);
+        fill.style.width = `${pct}%`;
+        num.textContent = `${sec}s`;
+        const isDanger = sec <= 4;
+        fill.classList.toggle('danger', isDanger);
+        num.classList.toggle('danger', isDanger);
+        if (timerLeftMs <= 0) {
+          stopTimer();
+          handleAnswer(null, true);
+        }
+      }, 80);
+    }
+
+    function startRun({ mode, stageId }) {
+      const progress = loadProgress();
+      if (mode === 'stage' || mode === 'maintain') {
+        const idx = STAGES.findIndex((s) => s.id === stageId);
+        const unlockedIdx = getUnlockedIndex(progress);
+        if (idx > unlockedIdx && progress[stageId]?.status !== 'cleared') {
+          renderLobby();
+          return;
+        }
+      }
+
+      const stage = STAGES.find((s) => s.id === stageId) || STAGES[0];
+      const deck = buildDeck({ mode, stageId: stage.id });
+      const maxHearts = mode === 'maintain' ? 2 : 3;
+
+      run = {
+        mode,
+        stage,
+        queue: deck,
+        revengeQueue: [],
+        inRevenge: false,
+        index: 0,
+        hearts: maxHearts,
+        maxHearts,
+        combo: 0,
+        bestCombo: 0,
+        firstTryTotal: deck.length,
+        firstTryCorrect: 0,
+        usedHint: false,
+        answeredCurrent: false,
+        startedAt: Date.now(),
+        mistakesLog: [],
+      };
+
+      const titleLabel =
+        mode === 'mixed'
+          ? '🔥 跨专题专升本混考（15 题）'
+          : mode === 'maintain'
+            ? `🛡️ Stage ${String(stage.order).padStart(2, '0')} ${stage.title} · 保级赛`
+            : `⚔️ Stage ${String(stage.order).padStart(2, '0')} ${stage.title} · 魔鬼考核`;
+      document.getElementById('topbarTitle').textContent = titleLabel;
+
+      showView('arena');
+      renderCurrentQuestion();
+    }
+
+    function renderHearts() {
+      const el = document.getElementById('heartsEl');
+      let html = '';
+      for (let i = 0; i < run.maxHearts; i += 1) {
+        html += `<span class="heart${i >= run.hearts ? ' lost' : ''}">♥</span>`;
+      }
+      el.innerHTML = html;
+    }
+
+    function renderCurrentQuestion() {
+      const q = run.queue[run.index];
+      if (!q) {
+        finishPhase();
+        return;
+      }
+      run.answeredCurrent = false;
+
+      const phaseBadge = document.getElementById('phaseBadge');
+      if (run.inRevenge) {
+        phaseBadge.textContent = '⚔️ 错题复仇清算';
+        phaseBadge.classList.add('revenge');
+      } else {
+        phaseBadge.classList.remove('revenge');
+        const roundName = q.round === 1 ? 'ROUND 1/3 · 限时闪击' : q.round === 2 ? 'ROUND 2/3 · 错句排雷' : 'ROUND 3/3 · 盲打守关';
+        phaseBadge.textContent = roundName;
+      }
+
+      document.getElementById('qCounter').textContent = `${run.index + 1} / ${run.queue.length}`;
+      const comboEl = document.getElementById('comboPill');
+      comboEl.textContent = `COMBO ×${run.combo}`;
+      comboEl.classList.toggle('show', run.combo >= 2);
+      renderHearts();
+
+      document.getElementById('qTopicTag').textContent = `${q.topicTitle} · ${q.type === 'trap' ? '排雷判断' : q.type === 'typing' ? '零提示盲打' : '四选一'}`;
+      document.getElementById('qKeyHint').textContent = q.type === 'typing' ? '输入答案后按 Enter 提交' : '快捷键 1–4 选答 · Enter 下一题';
+
+      // Audio row
+      const audioRow = document.getElementById('arenaAudioRow');
+      if (q.audio) {
+        audioRow.classList.remove('hidden');
+        document.getElementById('arenaAudioBtn').onclick = () => playPromptAudio(q.audio, 1);
+        document.getElementById('arenaSlowBtn').onclick = () => playPromptAudio(q.audio, 0.8);
+      } else {
+        audioRow.classList.add('hidden');
+      }
+
+      // Prompt with styled blank
+      const promptEl = document.getElementById('qPrompt');
+      promptEl.innerHTML = escapeHtml(q.prompt).replace(/____/g, '<span class="q-blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>');
+
+      const optionsList = document.getElementById('optionsList');
+      const typingWrap = document.getElementById('typingWrap');
+      const feedbackBox = document.getElementById('feedbackBox');
+      feedbackBox.classList.add('hidden');
+      feedbackBox.classList.remove('ok', 'bad');
+
+      if (q.type === 'typing') {
+        optionsList.classList.add('hidden');
+        optionsList.innerHTML = '';
+        typingWrap.classList.remove('hidden');
+        const input = document.getElementById('typingInput');
+        input.value = '';
+        input.disabled = false;
+        document.getElementById('typingSubmitBtn').disabled = false;
+        document.getElementById('typingHintBtn').disabled = false;
+        document.getElementById('typingHintText').textContent = run.usedHint
+          ? '本场已用提示（最高可拿 A 印章）'
+          : '零提示盲打：答对保 S 级印章资格';
+        setTimeout(() => input.focus(), 40);
+      } else {
+        typingWrap.classList.add('hidden');
+        optionsList.classList.remove('hidden');
+        const shuffledOpts = shuffle(q.options);
+        q._renderedOpts = shuffledOpts;
+        optionsList.innerHTML = shuffledOpts
+          .map(
+            (opt, i) => `
+          <button type="button" class="opt-btn" data-opt-idx="${i}">
+            <span class="opt-key">${i + 1}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>`
+          )
+          .join('');
+        optionsList.querySelectorAll('.opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            handleAnswer(q._renderedOpts[Number(btn.dataset.optIdx)], false);
+          });
+        });
+      }
+
+      startTimer(q.limit || 15);
+    }
+
+    function handleAnswer(userAnswer, isTimeout) {
+      if (!run || run.answeredCurrent) return;
+      run.answeredCurrent = true;
+      stopTimer();
+
+      const q = run.queue[run.index];
+      let isCorrect = false;
+      if (!isTimeout && userAnswer !== null) {
+        if (q.type === 'typing') {
+          const normUser = normalizeAnswer(userAnswer);
+          const accepted = (q.accept && q.accept.length ? q.accept : [q.answer]).map(normalizeAnswer);
+          isCorrect = accepted.includes(normUser);
+        } else {
+          isCorrect = userAnswer === q.answer;
+        }
+      }
+
+      // Highlight options or lock typing input
+      if (q.type === 'typing') {
+        document.getElementById('typingInput').disabled = true;
+        document.getElementById('typingSubmitBtn').disabled = true;
+        document.getElementById('typingHintBtn').disabled = true;
+      } else {
+        document.querySelectorAll('#optionsList .opt-btn').forEach((btn, idx) => {
+          btn.disabled = true;
+          const optVal = q._renderedOpts[idx];
+          if (optVal === q.answer) btn.classList.add('is-correct');
+          else if (!isTimeout && optVal === userAnswer) btn.classList.add('is-wrong');
+        });
+      }
+
+      const card = document.getElementById('questionCard');
+      const fb = document.getElementById('feedbackBox');
+      const fbHead = document.getElementById('fbHeadline');
+      const fbSub = document.getElementById('fbSubtag');
+      const fbDiff = document.getElementById('fbDiff');
+      const fbWhy = document.getElementById('fbWhy');
+      const fbLink = document.getElementById('fbSourceLink');
+      const nextBtn = document.getElementById('nextBtn');
+
+      if (isCorrect) {
+        playSfx('correct');
+        run.combo += 1;
+        if (run.combo > run.bestCombo) run.bestCombo = run.combo;
+        if (!run.inRevenge) run.firstTryCorrect += 1;
+
+        fb.classList.add('ok');
+        fbHead.textContent = run.inRevenge ? '✅ 复仇成功！已拿下此题' : '✅ 回答正确';
+        fbSub.textContent = run.combo >= 2 ? `COMBO ×${run.combo}` : 'NICE';
+        fbDiff.classList.add('hidden');
+      } else {
+        playSfx('wrong');
+        run.combo = 0;
+        run.hearts = Math.max(0, run.hearts - 1);
+        renderHearts();
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+
+        const displayWrong = isTimeout ? '⏱ 超时未作答' : (userAnswer || '（空）');
+        recordMistakeInSpacedRep(q, displayWrong);
+        run.mistakesLog.push({ q, wrongChoice: displayWrong });
+        if (!run.inRevenge) {
+          run.revengeQueue.push({ ...q });
+        } else {
+          // Missed again during revenge: keep it in queue if hearts > 0
+          if (run.hearts > 0) run.queue.push({ ...q });
+        }
+
+        fb.classList.add('bad');
+        fbHead.textContent = isTimeout ? '⏱ 超时判错 · 扣除 1 颗心' : '❌ 答错了 · 扣除 1 颗心';
+        fbSub.textContent = run.hearts === 0 ? '命数归零' : `剩余 ♥×${run.hearts}`;
+        fbDiff.classList.remove('hidden');
+        fbDiff.innerHTML = `你的作答：<span class="bad-ans">${escapeHtml(displayWrong)}</span> &nbsp;→&nbsp; 正确答案：<span class="good-ans">${escapeHtml(q.answer)}</span>`;
+      }
+
+      fbWhy.textContent = `💡 底层逻辑：${q.why || '回归本节核心语法规则与固定搭配。'}`;
+      const href = q.slug ? `${q.topicId}.html#${encodeURIComponent(q.slug)}` : `${q.topicId}.html`;
+      fbLink.href = href;
+      nextBtn.textContent = run.hearts === 0 ? '查看阵亡复盘 → [Enter]' : '继续下一题 → [Enter]';
+      fb.classList.remove('hidden');
+    }
+
+    function advanceQuestion() {
+      if (!run || !run.answeredCurrent) return;
+      if (run.hearts <= 0) {
+        finishVerdict(false, '3 颗心已扣光，挑战当场出局');
+        return;
+      }
+      run.index += 1;
+      if (run.index >= run.queue.length) {
+        finishPhase();
+      } else {
+        renderCurrentQuestion();
+      }
+    }
+
+    function finishPhase() {
+      stopTimer();
+      if (!run.inRevenge && run.revengeQueue.length > 0) {
+        document.getElementById('revengeMsg').textContent =
+          `你在前 3 轮共做错 ${run.revengeQueue.length} 题，目前还剩 ${run.hearts} 颗心。必须把这 ${run.revengeQueue.length} 道错题全部当场重新答对，才准通关盖章！`;
+        showView('revenge');
+        return;
+      }
+      const accuracy = Math.round((run.firstTryCorrect / Math.max(1, run.firstTryTotal)) * 100);
+      const passLine = run.mode === 'mixed' ? 85 : 80;
+      if (accuracy >= passLine && run.hearts > 0) {
+        finishVerdict(true, '');
+      } else {
+        finishVerdict(false, `首轮正确率 ${accuracy}% 未达到 ${passLine}% 严格及格线`);
+      }
+    }
+
+    function finishVerdict(passed, failReason) {
+      stopTimer();
+      const elapsedSec = Math.max(1, Math.round((Date.now() - run.startedAt) / 1000));
+      const accuracy = Math.round((run.firstTryCorrect / Math.max(1, run.firstTryTotal)) * 100);
+
+      let rank = 'FAILED';
+      if (passed) {
+        if (accuracy === 100 && !run.usedHint && run.mistakesLog.length === 0) rank = 'S';
+        else if (accuracy >= 90) rank = 'A';
+        else rank = 'B';
+      }
+
+      playSfx(passed ? 'stamp' : 'fail');
+
+      let unlockedNextStage = null;
+      if (passed && (run.mode === 'stage' || run.mode === 'maintain')) {
+        const progress = loadProgress();
+        const sid = run.stage.id;
+        const prev = progress[sid] || {};
+        const today = todayStr();
+        const rankOrder = { B: 1, A: 2, S: 3 };
+        const bestRank = (rankOrder[prev.rank] || 0) > (rankOrder[rank] || 0) ? prev.rank : rank;
+        const wasCleared = prev.status === 'cleared';
+        progress[sid] = {
+          status: 'cleared',
+          rank: bestRank,
+          bestScore: Math.max(prev.bestScore || 0, accuracy),
+          attempts: (prev.attempts || 0) + 1,
+          clearedAt: prev.clearedAt || today,
+          lastPassedAt: today,
+          bestStreak: Math.max(prev.bestStreak || 0, run.bestCombo),
+        };
+        saveProgress(progress);
+        markTopicReviewedToday(sid);
+        markDailyStageCleared();
+
+        const curIdx = STAGES.findIndex((s) => s.id === sid);
+        if (!wasCleared && curIdx >= 0 && curIdx + 1 < STAGES.length) {
+          unlockedNextStage = STAGES[curIdx + 1];
+        }
+      } else if (passed && run.mode === 'mixed') {
+        markDailyStageCleared();
+      }
+
+      const kicker = document.getElementById('verdictKicker');
+      const title = document.getElementById('verdictTitle');
+      const sub = document.getElementById('verdictSubtitle');
+      const stamp = document.getElementById('verdictStamp');
+
+      if (passed) {
+        kicker.textContent = run.mode === 'mixed' ? 'MOCK EXAM PASSED' : run.mode === 'maintain' ? 'SEAL RESTORED' : 'STAGE CLEARED';
+        title.textContent =
+          run.mode === 'mixed'
+            ? '跨专题专升本混考通过！'
+            : run.mode === 'maintain'
+              ? `Stage ${String(run.stage.order).padStart(2, '0')} ${run.stage.title} · 保级成功，印章已擦亮！`
+              : `Stage ${String(run.stage.order).padStart(2, '0')} ${run.stage.title} · 正式通关！`;
+        sub.textContent = unlockedNextStage
+          ? `🔓 已解锁下一关：Stage ${String(unlockedNextStage.order).padStart(2, '0')} · ${unlockedNextStage.title}，并已自动计入今日复习打卡。`
+          : '今日复习打卡已自动同步！继续保持高频复刷，防止 7 天记忆衰减。';
+        stamp.textContent = rank === 'S' ? 'S-RANK' : rank === 'A' ? 'A · PASSED' : 'B · PASSED';
+        stamp.style.color = rank === 'S' ? 'var(--gold)' : 'var(--emerald)';
+      } else {
+        kicker.textContent = 'EXAM FAILED';
+        title.textContent = `挑战未通过 · ${run.stage.title}`;
+        sub.textContent = `${failReason}。所有错题已写入 1/3/7 天艾宾浩斯错题本，看清下方错因后再战！`;
+        stamp.textContent = 'FAILED';
+        stamp.style.color = 'var(--crimson)';
+      }
+
+      document.getElementById('verdictStats').innerHTML = `
+        <div class="stat-box"><div class="stat-label">首轮正确率</div><div class="stat-val">${accuracy}%</div></div>
+        <div class="stat-box"><div class="stat-label">剩余命数</div><div class="stat-val">${run.hearts} / ${run.maxHearts} ♥</div></div>
+        <div class="stat-box"><div class="stat-label">最高连击</div><div class="stat-val">×${run.bestCombo}</div></div>
+        <div class="stat-box"><div class="stat-label">总耗时</div><div class="stat-val">${elapsedSec}s</div></div>
+      `;
+
+      const diagWrap = document.getElementById('verdictDiagWrap');
+      const diagList = document.getElementById('verdictDiagList');
+      if (run.mistakesLog.length > 0) {
+        diagWrap.classList.remove('hidden');
+        diagList.innerHTML = run.mistakesLog
+          .map(({ q, wrongChoice }) => {
+            const link = q.slug ? `${q.topicId}.html#${encodeURIComponent(q.slug)}` : `${q.topicId}.html`;
+            return `
+              <div class="diag-item">
+                <div><strong>${escapeHtml(q.prompt)}</strong></div>
+                <div style="margin:4px 0; font-family:var(--mono); font-size:12px;">
+                  误选：<span style="color:var(--crimson); text-decoration:line-through;">${escapeHtml(wrongChoice)}</span>
+                  &nbsp;→&nbsp; 正解：<span style="color:var(--emerald); font-weight:700;">${escapeHtml(q.answer)}</span>
+                </div>
+                <div style="color:var(--ink-muted);">💡 ${escapeHtml(q.why)} · <a class="source-link" href="${link}">回原文 ↗</a></div>
+              </div>
+            `;
+          })
+          .join('');
+      } else {
+        diagWrap.classList.add('hidden');
+      }
+
+      const actions = document.getElementById('verdictActions');
+      const btns = [];
+      if (passed && unlockedNextStage) {
+        btns.push(`<button type="button" class="btn-primary" id="goNextStageBtn">🔥 直奔 Stage ${String(unlockedNextStage.order).padStart(2, '0')} · ${escapeHtml(unlockedNextStage.title)}</button>`);
+      } else {
+        btns.push(`<button type="button" class="btn-primary" id="retryBtn">🔄 立即重战本场</button>`);
+      }
+      if (run.mode !== 'mixed') {
+        btns.push(`<a class="btn-secondary" href="${run.stage.id}.html">📖 回到本章精读笔记</a>`);
+      }
+      btns.push(`<button type="button" class="btn-secondary" id="backMapBtn">🗺️ 返回 11 关地图</button>`);
+      btns.push(`<a class="btn-secondary" href="index.html">🏠 返回首页</a>`);
+      actions.innerHTML = btns.join('');
+
+      const goNextBtn = document.getElementById('goNextStageBtn');
+      if (goNextBtn && unlockedNextStage) {
+        goNextBtn.onclick = () => startRun({ mode: 'stage', stageId: unlockedNextStage.id });
+      }
+      const retryBtn = document.getElementById('retryBtn');
+      if (retryBtn) {
+        retryBtn.onclick = () => startRun({ mode: run.mode, stageId: run.stage.id });
+      }
+      document.getElementById('backMapBtn').onclick = () => renderLobby();
+
+      showView('verdict');
+    }
+
+    // Bind interactive buttons & keyboard shortcuts
+    document.getElementById('lobbyBtn').addEventListener('click', () => renderLobby());
+    document.getElementById('nextBtn').addEventListener('click', () => advanceQuestion());
+    document.getElementById('startRevengeBtn').addEventListener('click', () => {
+      run.inRevenge = true;
+      run.queue = shuffle(run.revengeQueue.slice());
+      run.revengeQueue = [];
+      run.index = 0;
+      showView('arena');
+      renderCurrentQuestion();
+    });
+
+    document.getElementById('typingSubmitBtn').addEventListener('click', () => {
+      const val = document.getElementById('typingInput').value;
+      if (!val.trim()) return;
+      handleAnswer(val, false);
+    });
+    document.getElementById('typingHintBtn').addEventListener('click', () => {
+      if (!run || run.answeredCurrent) return;
+      const q = run.queue[run.index];
+      run.usedHint = true;
+      const hintMask = q.answer
+        .split(/\s+/)
+        .map((w) => (w.length <= 2 ? `${w[0]}_` : `${w[0]}${'_'.repeat(Math.min(w.length - 1, 5))}`))
+        .join(' ');
+      document.getElementById('typingHintText').textContent = `💡 提示：${hintMask}（已放弃本场 S 印章）`;
+      document.getElementById('typingHintBtn').disabled = true;
+      document.getElementById('typingInput').focus();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (views.arena.classList.contains('hidden')) return;
+      if (!run) return;
+      const q = run.queue[run.index];
+      if (!q) return;
+
+      if (e.key === 'Enter') {
+        if (run.answeredCurrent) {
+          e.preventDefault();
+          advanceQuestion();
+        } else if (q.type === 'typing') {
+          const val = document.getElementById('typingInput').value;
+          if (val.trim()) {
+            e.preventDefault();
+            handleAnswer(val, false);
+          }
+        }
+        return;
+      }
+
+      if (q.type !== 'typing' && !run.answeredCurrent) {
+        if (['1', '2', '3', '4'].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          if (q._renderedOpts && q._renderedOpts[idx] !== undefined) {
+            e.preventDefault();
+            handleAnswer(q._renderedOpts[idx], false);
+          }
+        } else if ((e.key === 'r' || e.key === 'R') && q.audio) {
+          e.preventDefault();
+          playPromptAudio(q.audio, 1);
+        }
+      }
+    });
+
+    // Boot: check URL query params (?stage=00-phonetics&mode=stage|maintain|mixed)
+    (function boot() {
+      const params = new URLSearchParams(window.location.search);
+      const mode = params.get('mode') || 'stage';
+      const stageId = params.get('stage');
+      if (mode === 'mixed') {
+        startRun({ mode: 'mixed' });
+      } else if (stageId && STAGES.some((s) => s.id === stageId)) {
+        const progress = loadProgress();
+        const idx = STAGES.findIndex((s) => s.id === stageId);
+        const unlockedIdx = getUnlockedIndex(progress);
+        if (idx <= unlockedIdx || progress[stageId]?.status === 'cleared') {
+          startRun({ mode: mode === 'maintain' ? 'maintain' : 'stage', stageId });
+        } else {
+          renderLobby();
+        }
+      } else {
+        renderLobby();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1475,6 +1475,173 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+
+    /* Daily 3-Step Study Loop */
+    .daily-loop {
+      margin: 0 0 22px;
+      padding: 16px 18px;
+      border-radius: var(--r-md, 10px);
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .daily-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .daily-head h2 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: 0.01em; }
+    .daily-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+    }
+    .daily-badge.done {
+      border-color: #15803d;
+      color: #15803d;
+      background: rgba(21, 128, 61, 0.1);
+    }
+    .daily-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .daily-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .daily-step:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .daily-step.is-done {
+      border-color: rgba(21, 128, 61, 0.45);
+      background: rgba(21, 128, 61, 0.06);
+    }
+    .daily-check {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink-faint);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+    .daily-step.is-done .daily-check {
+      background: #15803d;
+      border-color: #15803d;
+      color: #fff;
+    }
+    .daily-step-title { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 2px; }
+    .daily-step-sub { display: block; font-size: 11.5px; color: var(--ink-muted); line-height: 1.4; }
+
+    /* 11-Stage Linear Gauntlet Roadmap */
+    .gauntlet-sec {
+      margin: 0 0 26px;
+      padding: 18px 18px 16px;
+      border-radius: var(--r-md, 10px);
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .gauntlet-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .gauntlet-head h2 { margin: 0 0 2px; font-size: 15px; font-weight: 800; }
+    .gauntlet-sub { font-size: 12px; color: var(--ink-muted); }
+    .gauntlet-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+      gap: 8px;
+    }
+    .g-node {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.14s ease, transform 0.12s ease;
+    }
+    .g-node:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .g-node.is-next { border: 1.5px solid var(--ink); background: var(--surface); }
+    .g-node.is-locked { opacity: 0.58; }
+    .g-node.is-rusty { border-color: #b91c1c; border-style: dashed; }
+    .g-node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-faint);
+    }
+    .g-node-stamp {
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 3px;
+      border: 1px solid currentColor;
+      font-size: 9.5px;
+    }
+    .g-node-stamp.s { color: #a16207; }
+    .g-node-stamp.pass { color: #15803d; }
+    .g-node-stamp.rusty { color: #b91c1c; }
+    .g-node-stamp.next { color: var(--ink); }
+    .g-node-title { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Mistake diagnosis line inside mistake cards */
+    .mistake-diag {
+      display: block;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+    .mistake-diag .m-bad { color: #b91c1c; text-decoration: line-through; }
+    .mistake-diag .m-good { color: #15803d; font-weight: 700; }
+
+    /* Save Code Sync textarea */
+    .sync-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      resize: vertical;
+      margin: 8px 0 12px;
+    }
+    @media (max-width: 780px) {
+      .daily-steps { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1518,11 +1685,13 @@
             </div>
             <div class="energy-dots" id="energyDots" aria-label="最近 7 天打卡记录"></div>
             <button class="energy-quiz-btn" id="openRandomQuiz" type="button">🎲 随机抽背一题</button>
+            <a class="energy-quiz-btn" id="openGauntletHome" href="gauntlet.html" style="display:flex; justify-content:center; text-decoration:none; margin-top:6px;">⚔️ 魔鬼闯关考场</a>
           </div>
         </div>
 
         <div class="side-foot">
           <button class="chip chip-obsidian" id="openMuseHelper" type="button" style="width:100%; justify-content:center;">＋ 扩展 / 更新笔记</button>
+          <button class="chip" id="openSyncModal" type="button" style="width:100%; justify-content:center; margin-top:6px;">🔄 跨设备存档同步</button>
           <div class="side-foot-meta">
             <span>LINT 0 ERR</span>
             <span>{{BUILD_DATE}}</span>
@@ -1604,6 +1773,30 @@
         </div>
       </section>
 
+      <!-- 🎯 Daily 3-Step High-Retention Loop -->
+      <section class="daily-loop" id="dailyLoopCard">
+        <div class="daily-head">
+          <h2>🎯 今日 3 步提分记忆闭环</h2>
+          <span class="daily-badge" id="dailyProgressBadge">0 / 3 COMPLETED</span>
+        </div>
+        <div class="daily-steps" id="dailyStepsGrid"></div>
+      </section>
+
+      <!-- ⚔️ 11-Stage Linear Grammar Gauntlet Roadmap -->
+      <section class="gauntlet-sec" id="gauntletRoadmap">
+        <div class="gauntlet-head">
+          <div>
+            <h2>⚔️ 11 关严苛过关印章地图（AA 魔鬼线性档 · {{GAUNTLET_QUESTIONS}} 题池）</h2>
+            <div class="gauntlet-sub" id="gauntletRoadmapSub">笔记随时可自由阅读；考核从 Stage 00 逐关线性打通，超过 7 天印章褪色需保级</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="chip" id="roadmapMixedBtn" href="gauntlet.html?mode=mixed">🔥 跨章混考</a>
+            <a class="chip chip-obsidian" id="roadmapNextBtn" href="gauntlet.html">⚔️ 挑战当前关卡</a>
+          </div>
+        </div>
+        <div class="gauntlet-track" id="gauntletTrack"></div>
+      </section>
+
       <!-- 🔥 Spaced-Repetition Mistake & Forgetting Tracker (1 / 3 / 7 Days) -->
       <section class="starred-sec" id="mistakesSection">
         <div class="sec-head" style="margin-bottom:12px; align-items:center;">
@@ -1654,15 +1847,15 @@
       <div class="form-grid">
         <div class="form-field">
           <label for="newTopicId">新专题编号 ID</label>
-          <input id="newTopicId" type="text" value="07-adjectives" />
+          <input id="newTopicId" type="text" value="11-clauses" />
         </div>
         <div class="form-field">
           <label for="newTopicTitle">专题中文标题</label>
-          <input id="newTopicTitle" type="text" value="形容词与副词" />
+          <input id="newTopicTitle" type="text" value="三大从句" />
         </div>
         <div class="form-field full">
           <label for="newTopicSummary">专题摘要（可选）</label>
-          <input id="newTopicSummary" type="text" value="原级、比较级、最高级及高频易混副词辨析" />
+          <input id="newTopicSummary" type="text" value="定语从句、状语从句与名词性从句核心引导词与考点" />
         </div>
       </div>
 
@@ -1718,6 +1911,25 @@
     </div>
   </div>
 
+  <!-- Cross-Device Save Code Export/Import Modal -->
+  <div class="modal-backdrop" id="syncModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+      <div class="modal-head">
+        <h3 id="syncModalTitle">🔄 跨设备学习存档码（手机 ↔ 电脑同步防丢）</h3>
+        <button class="chip" id="closeSyncModal" type="button">关闭</button>
+      </div>
+      <p style="margin:0 0 8px; font-size:12.5px; color:var(--ink-muted); line-height:1.55;">
+        包含你的 <strong>11 关印章进度、1/3/7 天错题诊断本、每日打卡记录、生疏星标与考期</strong>。复制存档码粘贴到另一台设备即可 3 秒同步。
+      </p>
+      <div class="dash-kicker">导出当前设备存档码 / 或在此粘贴另一台设备的存档码导入</div>
+      <textarea id="syncCodeBox" class="sync-textarea" placeholder="点击下方「生成并复制存档码」，或将另一台设备的存档码粘贴于此点击「导入覆盖」…"></textarea>
+      <div style="display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap;">
+        <button class="chip" id="exportSyncBtn" type="button">📤 生成并复制存档码</button>
+        <button class="chip chip-obsidian" id="importSyncBtn" type="button">📥 导入并恢复进度</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -1725,6 +1937,7 @@
     const MNEMONICS = {{MNEMONICS_JSON}};
     const CLOZE_DECK = {{CLOZE_DECK_JSON}};
     const SEARCH_INDEX = {{SEARCH_INDEX_JSON}};
+    const GAUNTLET_META = {{GAUNTLET_META_JSON}};
     const BUILT_COUNT = {{BUILT_COUNT}};
     const TOTAL_TOPICS = {{TOTAL_TOPICS}};
     const root = document.documentElement;
@@ -2049,10 +2262,18 @@
         const card = document.createElement('div');
         card.className = 'starred-card';
         const href = item.slug ? `${item.topicId}.html#${encodeURIComponent(item.slug)}` : `${item.topicId}.html`;
+        const diagHtml = item.wrongChoice || item.why
+          ? `<span class="mistake-diag">${
+              item.wrongChoice
+                ? `误选 <span class="m-bad">${escapeHtml(item.wrongChoice)}</span> → 正解 <span class="m-good">${escapeHtml(item.correctAnswer || '')}</span>`
+                : ''
+            }${item.wrongChoice && item.why ? ' · ' : ''}${item.why ? `💡 ${escapeHtml(String(item.why).slice(0, 72))}` : ''}</span>`
+          : '';
         card.innerHTML = `
           <a class="starred-link" href="${escapeHtml(href)}">
             <span class="starred-topic">${escapeHtml(item.topicTitle)} · ${escapeHtml(stageLbl)} · 错 ${Number(item.wrongCount) || 1} 次</span>
             <span class="starred-title">${escapeHtml(previewText)}</span>
+            ${diagHtml}
           </a>
           <button class="starred-remove" type="button" title="已彻底掌握，移出错题本" aria-label="移出错题本">✓</button>
         `;
@@ -2061,6 +2282,7 @@
           delete all[item.cardId];
           saveMistakes(all);
           renderMistakes();
+          if (typeof renderDailyLoop === 'function') renderDailyLoop();
           showToast('已将该考点标记为彻底掌握');
         });
         grid.appendChild(card);
@@ -2690,20 +2912,288 @@
       }
     });
 
-    // Keep review badges, spine progress, energy card, mistakes, and starred items in sync
+    // --- 11-Stage Linear Gauntlet Roadmap + Daily 3-Step High-Retention Loop ---
+    const GAUNTLET_RUSTY_DAYS = 7;
+    function getGauntletProgress() {
+      const data = readJsonStorage('muse-grammar-gauntlet', {});
+      return Array.isArray(data) ? {} : data;
+    }
+    function daysBetweenIso(olderIso, newerIso) {
+      if (!olderIso) return 999;
+      return Math.floor((new Date(`${newerIso}T00:00:00`) - new Date(`${olderIso}T00:00:00`)) / 86400000);
+    }
+    function getUnlockedStageIndex(progress) {
+      const stages = Array.isArray(GAUNTLET_META) ? GAUNTLET_META : [];
+      let highest = -1;
+      for (let i = 0; i < stages.length; i += 1) {
+        if (progress[stages[i].id]?.status === 'cleared') highest = i;
+        else break;
+      }
+      return Math.min(highest + 1, Math.max(0, stages.length - 1));
+    }
+
+    function renderGauntletRoadmap() {
+      const track = document.getElementById('gauntletTrack');
+      const subEl = document.getElementById('gauntletRoadmapSub');
+      const nextBtn = document.getElementById('roadmapNextBtn');
+      const mixedBtn = document.getElementById('roadmapMixedBtn');
+      const stages = Array.isArray(GAUNTLET_META) ? GAUNTLET_META : [];
+      if (!track || !stages.length) return;
+
+      const progress = getGauntletProgress();
+      const today = formatLocalDate(new Date());
+      const unlockedIdx = getUnlockedStageIndex(progress);
+      let clearedCount = 0;
+      let rustyStage = null;
+
+      stages.forEach((s) => {
+        const rec = progress[s.id];
+        if (rec && rec.status === 'cleared') {
+          clearedCount += 1;
+          if (!rustyStage && daysBetweenIso(rec.lastPassedAt || rec.clearedAt, today) >= GAUNTLET_RUSTY_DAYS) {
+            rustyStage = s;
+          }
+        }
+      });
+
+      if (subEl) {
+        subEl.textContent = rustyStage
+          ? `已通关 ${clearedCount}/${stages.length} 关 · ⚠️ Stage ${String(rustyStage.order).padStart(2, '0')} ${rustyStage.title} 印章已褪色，建议 5 题保级！`
+          : `已通关 ${clearedCount}/${stages.length} 关 · 笔记随时可自由阅读；正式考核严格按 Stage 00 → ${String(stages.length - 1).padStart(2, '0')} 线性解锁`;
+      }
+
+      if (nextBtn) {
+        if (rustyStage) {
+          nextBtn.href = `gauntlet.html?mode=maintain&stage=${rustyStage.id}`;
+          nextBtn.textContent = `🛡️ 保级 Stage ${String(rustyStage.order).padStart(2, '0')} · ${rustyStage.title}`;
+        } else if (clearedCount === stages.length) {
+          nextBtn.href = 'gauntlet.html?mode=mixed';
+          nextBtn.textContent = '🔥 全库 15 题终极模拟';
+        } else {
+          const target = stages[unlockedIdx];
+          nextBtn.href = target ? `gauntlet.html?stage=${target.id}` : 'gauntlet.html';
+          nextBtn.textContent = target ? `⚔️ 攻克 Stage ${String(target.order).padStart(2, '0')} · ${target.title}` : '⚔️ 进入考场';
+        }
+      }
+
+      if (mixedBtn) {
+        if (clearedCount >= 3) {
+          mixedBtn.href = 'gauntlet.html?mode=mixed';
+          mixedBtn.textContent = `🔥 跨章混考 (${clearedCount}章)`;
+          mixedBtn.style.opacity = '1';
+        } else {
+          mixedBtn.href = 'gauntlet.html';
+          mixedBtn.textContent = `🔒 混考 (${clearedCount}/3关解锁)`;
+          mixedBtn.style.opacity = '0.62';
+        }
+      }
+
+      track.innerHTML = stages
+        .map((stage, idx) => {
+          const rec = progress[stage.id];
+          const cleared = Boolean(rec && rec.status === 'cleared');
+          const rusty = cleared && daysBetweenIso(rec.lastPassedAt || rec.clearedAt, today) >= GAUNTLET_RUSTY_DAYS;
+          const unlocked = idx <= unlockedIdx || cleared;
+          const isNext = !cleared && idx === unlockedIdx;
+
+          let cls = 'g-node';
+          let stamp = '';
+          let href = `${stage.id}.html`;
+          if (rusty) {
+            cls += ' is-rusty';
+            stamp = '<span class="g-node-stamp rusty">待保级</span>';
+            href = `gauntlet.html?mode=maintain&stage=${stage.id}`;
+          } else if (cleared) {
+            stamp = `<span class="g-node-stamp ${rec.rank === 'S' ? 's' : 'pass'}">${rec.rank === 'S' ? 'S' : rec.rank || 'PASS'}</span>`;
+            href = `gauntlet.html?stage=${stage.id}`;
+          } else if (isNext) {
+            cls += ' is-next';
+            stamp = '<span class="g-node-stamp next">攻克</span>';
+            href = `gauntlet.html?stage=${stage.id}`;
+          } else {
+            cls += ' is-locked';
+            stamp = '<span class="g-node-stamp">🔒</span>';
+            href = `${stage.id}.html`;
+          }
+
+          return `
+            <a class="${cls}" href="${href}" title="${unlocked ? `点击进入 Stage ${String(stage.order).padStart(2, '0')} 考核` : `考核暂未解锁，点击先自由阅读笔记`}">
+              <div class="g-node-top">
+                <span>S${String(stage.order).padStart(2, '0')}</span>
+                ${stamp}
+              </div>
+              <div class="g-node-title">${escapeHtml(stage.title)}</div>
+            </a>
+          `;
+        })
+        .join('');
+    }
+
+    function renderDailyLoop() {
+      const grid = document.getElementById('dailyStepsGrid');
+      const badge = document.getElementById('dailyProgressBadge');
+      if (!grid) return;
+
+      const today = formatLocalDate(new Date());
+      const mistakes = Object.values(getMistakes()).filter((m) => m && m.cardId && m.topicId);
+      const dueCount = mistakes.filter((m) => isMistakeDue(m, today)).length;
+      const daily = readJsonStorage('muse-grammar-daily', {});
+      const progress = getGauntletProgress();
+      const stages = Array.isArray(GAUNTLET_META) ? GAUNTLET_META : [];
+      const unlockedIdx = getUnlockedStageIndex(progress);
+
+      const passedToday =
+        (daily.date === today && Boolean(daily.stageCleared)) ||
+        Object.values(progress).some((r) => r && r.lastPassedAt === today);
+      const mnemonicsToday = daily.date === today && Boolean(daily.mnemonicsDone);
+      const step1Done = dueCount === 0;
+      const step2Done = passedToday;
+      const step3Done = mnemonicsToday;
+      const doneNum = [step1Done, step2Done, step3Done].filter(Boolean).length;
+
+      if (badge) {
+        badge.textContent = doneNum === 3 ? '✓ 今日 3 步闭环已达成' : `${doneNum} / 3 COMPLETED`;
+        badge.classList.toggle('done', doneNum === 3);
+      }
+
+      const nextStage = stages[unlockedIdx] || stages[0];
+      const nextHref = nextStage ? `gauntlet.html?stage=${nextStage.id}` : 'gauntlet.html';
+
+      grid.innerHTML = `
+        <button type="button" class="daily-step${step1Done ? ' is-done' : ''}" id="dailyStep1Btn">
+          <span class="daily-check">${step1Done ? '✓' : '1'}</span>
+          <span>
+            <span class="daily-step-title">清空今日到期错题</span>
+            <span class="daily-step-sub">${dueCount > 0 ? `今日有 ${dueCount} 道艾宾浩斯到期错题，点击立刻专练` : '今日到期错题已清零！点击可随机抽背巩固'}</span>
+          </span>
+        </button>
+        <a class="daily-step${step2Done ? ' is-done' : ''}" href="${nextHref}">
+          <span class="daily-check">${step2Done ? '✓' : '2'}</span>
+          <span>
+            <span class="daily-step-title">通关或保级 1 个魔鬼关卡</span>
+            <span class="daily-step-sub">${step2Done ? '今日已完成严苛考核，可继续冲下一关！' : `推荐：Stage ${String(nextStage?.order ?? 0).padStart(2, '0')} · ${escapeHtml(nextStage?.title || '进入考场')}`}</span>
+          </span>
+        </a>
+        <button type="button" class="daily-step${step3Done ? ' is-done' : ''}" id="dailyStep3Btn">
+          <span class="daily-check">${step3Done ? '✓' : '3'}</span>
+          <span>
+            <span class="daily-step-title">速过口诀墙 / 标记已背</span>
+            <span class="daily-step-sub">${step3Done ? '今日口诀速过已点亮！点此跳转便签墙回看' : '滚动到下方口诀墙背 3 条，点此打勾完成闭环'}</span>
+          </span>
+        </button>
+      `;
+
+      document.getElementById('dailyStep1Btn')?.addEventListener('click', () => {
+        openQuizModal(dueCount > 0 ? 'mistakes' : 'random');
+      });
+      document.getElementById('dailyStep3Btn')?.addEventListener('click', () => {
+        const cur = readJsonStorage('muse-grammar-daily', {});
+        const nextDaily = cur.date === today ? { ...cur, mnemonicsDone: true } : { date: today, mnemonicsDone: true };
+        try { localStorage.setItem('muse-grammar-daily', JSON.stringify(nextDaily)); } catch {}
+        renderDailyLoop();
+        document.getElementById('mnemonicSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('✓ 已定位至高频口诀便签墙，默背 3 条加深记忆！');
+      });
+    }
+
+    // --- Cross-Device Save Code Export/Import (Zero-Backend Sync) ---
+    const SYNC_KEYS = [
+      'muse-grammar-gauntlet',
+      'muse-grammar-mistakes',
+      'muse-grammar-reviews',
+      'muse-grammar-stars',
+      'muse-grammar-exam-date',
+      'muse-grammar-daily',
+    ];
+    const syncModal = document.getElementById('syncModal');
+    const syncCodeBox = document.getElementById('syncCodeBox');
+
+    function encodeSavePayload(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return `MUSE1:${btoa(bin)}`;
+    }
+    function decodeSavePayload(raw) {
+      const text = String(raw || '').trim();
+      if (!text) throw new Error('存档码为空');
+      if (text.startsWith('{')) return JSON.parse(text);
+      const b64 = text.startsWith('MUSE1:') ? text.slice(6).trim() : text;
+      const bin = atob(b64);
+      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function openSyncModal() {
+      syncModal.classList.add('open');
+      syncModal.setAttribute('aria-hidden', 'false');
+    }
+    function closeSyncModal() {
+      syncModal.classList.remove('open');
+      syncModal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('openSyncModal')?.addEventListener('click', openSyncModal);
+    document.getElementById('closeSyncModal')?.addEventListener('click', closeSyncModal);
+    syncModal?.addEventListener('click', (e) => { if (e.target === syncModal) closeSyncModal(); });
+
+    document.getElementById('exportSyncBtn')?.addEventListener('click', () => {
+      const data = {};
+      SYNC_KEYS.forEach((k) => {
+        const v = localStorage.getItem(k);
+        if (v !== null) data[k] = v;
+      });
+      const code = encodeSavePayload({ v: 1, exportedAt: formatLocalDate(new Date()), data });
+      syncCodeBox.value = code;
+      syncCodeBox.select();
+      copyText(code, '跨设备学习存档码');
+    });
+
+    document.getElementById('importSyncBtn')?.addEventListener('click', () => {
+      try {
+        const parsed = decodeSavePayload(syncCodeBox.value);
+        if (!parsed || typeof parsed.data !== 'object') throw new Error('存档格式无效');
+        let restored = 0;
+        SYNC_KEYS.forEach((k) => {
+          if (typeof parsed.data[k] === 'string') {
+            localStorage.setItem(k, parsed.data[k]);
+            restored += 1;
+          }
+        });
+        refreshStudyState();
+        closeSyncModal();
+        showToast(`✅ 成功恢复 ${restored} 项学习进度（印章/错题/打卡已同步）`);
+      } catch {
+        showToast('❌ 存档码无效或损坏，请确认完整粘贴');
+      }
+    });
+
+    // Keep review badges, spine progress, energy card, daily loop, gauntlet roadmap, mistakes, and starred items in sync
     function refreshStudyState() {
       if (!userPinnedProgressMode && getReviewedTopicCount() > 0 && progressMode === 'built') {
         progressMode = 'reviewed';
       }
       syncProgressRuler();
       renderEnergyCard();
+      renderDailyLoop();
+      renderGauntletRoadmap();
       renderMistakes();
       renderStarred();
       renderGrid();
     }
+    renderDailyLoop();
+    renderGauntletRoadmap();
     window.addEventListener('pageshow', refreshStudyState);
     window.addEventListener('storage', (e) => {
-      if (e.key === 'muse-grammar-reviews' || e.key === 'muse-grammar-stars' || e.key === 'muse-grammar-mistakes' || e.key === 'muse-grammar-exam-date') {
+      if (
+        e.key === 'muse-grammar-reviews' ||
+        e.key === 'muse-grammar-stars' ||
+        e.key === 'muse-grammar-mistakes' ||
+        e.key === 'muse-grammar-exam-date' ||
+        e.key === 'muse-grammar-gauntlet' ||
+        e.key === 'muse-grammar-daily'
+      ) {
         refreshStudyState();
       }
     });

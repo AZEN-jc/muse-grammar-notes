@@ -9,6 +9,7 @@ on:
       - 'src/**'
       - 'templates/**'
       - 'schema/**'
+      - 'assets/**'
       - 'package.json'
   workflow_dispatch:
 
